@@ -1,0 +1,1353 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>Art Sourcery</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf9f5;color:#34362e;font:16px/1.5 system-ui;padding:0 5% 60px;max-width:1550px}header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #ccc8bc}small,header b{font:500 .81rem system-ui;letter-spacing:.13em;text-transform:uppercase;color:#68604e}h1,h2,h3{font:normal clamp(2.6rem,5.4vw,5.7rem)/1.08 Georgia;letter-spacing:-.04em;margin:.65em 0}h2{font-size:2.5rem}h3{font-size:1.48rem;letter-spacing:-.02em;margin:6px 0 12px}a,button{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}button{border:none;background:none;padding:0}nav{justify-content:start;margin-bottom:25px;gap:8px}nav button,dialog button{border:1px solid #cbc9bd;border-radius:30px;padding:9px 16px;font-size:.92rem}button[aria-pressed=true]{background:#414836;color:white}main,#plans{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 2%}article{min-width:0;position:relative}article img{width:100%;aspect-ratio:1;object-fit:cover;display:block}article button:first-child{width:100%;display:block;margin-bottom:16px;overflow:hidden}article img[alt^="Ocean"]{object-fit:contain;background:#ede9e0}article img:hover{transform:scale(1.025)}.heart{position:absolute;right:12px;top:12px;background:#fffef8;border-radius:50%;width:44px;height:44px;font-size:25px}.bar a,footer a{font-size:.93rem}#plans{grid-template-columns:1fr 1fr}section{margin-top:64px;border-top:1px solid #ccc8bc}svg{background:#f1eee6;width:100%;margin-bottom:12px}p{max-width:68ch;color:#5b5a51}dialog{max-width:min(94vw,810px);padding:16px;border:none;background:#faf9f5;color:inherit}dialog::backdrop{background:#1c1a16cf}dialog img{display:block;width:100%;height:62vh;object-fit:contain;margin:12px 0}footer{border-top:1px solid #ccc8bc;margin-top:40px;padding-top:20px}
+@media(max-width:850px){main{grid-template-columns:1fr 1fr}#plans{grid-template-columns:1fr}}@media(max-width:560px){main{grid-template-columns:1fr}nav button{font-size:.875rem;padding:8px 12px}h1{font-size:2.45rem}header b{font-size:.74rem}h3{font-size:1.35rem}}
+article img{object-fit:contain;background:#eeeae3}article p{margin:0;line-height:1.55}article .bar{gap:5px}article small{letter-spacing:.08em}nav button{min-height:44px}article button:first-child{cursor:zoom-in}article img:hover{transform:none}h1{margin-bottom:.45em}section{margin-top:44px}@media(min-width:851px){main.short{grid-template-columns:repeat(4,1fr)}}#folders button{font-size:.875rem;padding:6px 12px;min-height:38px}</style>
+<style>
+#top{padding:22px 0;border-bottom:1px solid #cfcabe;gap:12px}
+#top .client{display:flex;align-items:baseline;gap:14px;white-space:nowrap}
+#top .client b{font:500 .875rem system-ui;letter-spacing:.16em;color:#656850}
+#top .client span{font:normal 1.3rem Georgia,serif;letter-spacing:.01em;border-left:1px solid #b8af99;padding-left:14px}
+#top a{font-size:.95rem;text-decoration-thickness:1px}
+.mast{text-align:center;padding:clamp(28px,4vw,58px) 0 clamp(26px,3vw,44px)}
+.mast h1{font:normal clamp(2.65rem,7.6vw,6.8rem)/1.05 Georgia,serif;letter-spacing:-.055em;margin:0;color:#333c2c}
+.mast p{font:italic clamp(1.3rem,2.45vw,2rem)/1.3 Georgia,serif;color:#676349;margin:12px auto 0}
+.mast p:before,.mast p:after{content:"";display:inline-block;width:clamp(16px,4vw,62px);height:1px;vertical-align:middle;background:#b8a070;margin:0 .65em}
+@media(max-width:480px){#top{padding:16px 0}#top .client{gap:8px}#top .client span{padding-left:8px;font-size:1.1rem}#top a{font-size:.875rem}.mast p:before,.mast p:after{display:none}}
+</style>
+<script>
+const metric=(()=>{
+ const q=new URLSearchParams(location.search),keys='art_added measurements_saved link_created link_copied'.split(' '),pending=new Set(),done=new Set()
+ const now=new Date().toISOString().slice(0,10),period=now<'2027-01-18'?'test':now<'2027-02-01'?'launch':now.slice(0,7),prefix='counts.'+period+'.'
+ function seen(x){try{return done.has(x)||localStorage.getItem(prefix+x)==='1'}catch{return done.has(x)}}
+ async function count(x){
+ if(q.has('vote')||q.has('qa')||seen(x)||pending.has(x))return
+ pending.add(x)
+ try{const r=await fetch('https://sarah-dining-art-7kx4.freemoon4.chatgpt.site/render/art/count',{method:'POST',credentials:'same-origin',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:x,keepalive:true})
+ if(r.ok){done.add(x);try{localStorage.setItem(prefix+x,'1')}catch{}
+ if(x!=='completed'&&keys.every(seen))count('completed')}
+ }catch{}finally{pending.delete(x)}
+ }
+ count('visitor');return count
+})()
+</script><header id="top"><div class="client"><b>Workspace</b><span>My shortlist</span></div><a href="#sizes">Measuring guide</a></header>
+<div class="mast"><h1>Art Sourcery</h1><div class="subtitleRow"><p>Dining room art planner</p></div></div>
+<nav><button aria-pressed=true>Shortlist · 4</button><button><svg aria-hidden="true" viewBox="0 0 24 24" style="width:18px;vertical-align:middle;margin:0 5px 3px 0;background:none" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5h8l3 3h9v12H2z"/></svg>Archive · 20</button><button id="favoriteTab" title="Favorites" aria-label="Favorites"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 21C9 18 2 13 2 7.8A5.6 5.6 0 0 1 12 4.6a5.6 5.6 0 0 1 10 3.2C22 13 15 18 12 21Z"/></svg></button></nav>
+<div id="folders" hidden><nav aria-label="Archive filters"><button aria-pressed=true>All archived</button><button>Thermostat wall</button><button>Corner wall</button><button>New additions</button></nav></div>
+<style>
+.add,.actions button{border:1px solid #abae9e;border-radius:24px;padding:10px 15px;min-height:44px;font-size:1rem}
+.add,#entry button[type=submit]{background:#414836;color:white}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions button{font-size:.9rem}
+#entry{width:min(92vw,420px);padding:24px}
+#entry label{display:block;margin:16px 0}
+#entry input,#entry select{display:block;width:100%;box-sizing:border-box;padding:12px;font:inherit;margin-top:6px;background:white;border:1px solid #abae9e;color:inherit}
+.tile{display:grid;place-items:center;aspect-ratio:1;background:#e6e7dc;margin-bottom:16px;text-decoration:none;box-sizing:border-box;align-content:center;font:1.25rem Georgia;text-align:center;padding:12%;overflow-wrap:anywhere}
+article h3,article small{overflow-wrap:anywhere}
+</style>
+<main></main>
+<section id=sizes><h2>Before you choose</h2><p>Measure the clear wall and the dining table to see a scaled front view with a suggested frame size and placement.</p><button class=add onclick="openMeasure()"><span class=plusMark>+</span> Measurements</button></section>
+<footer><small>Links, moves and favorites stay in this browser</small><a href="#top">Back to the art</a><div class="studioCredit">Art Sourcery · Anonymous usage counts only</div></footer>
+<dialog><div class=bar><button id=prev>Previous</button><button id=next>Next</button><button id=closeBtn>Close</button></div><img alt=""><div class=bar><h3></h3><a target=_blank rel=noopener>View product</a></div></dialog>
+<dialog id=entry aria-label="Add art link"><form id=linkForm>
+<h3>Add an art link</h3>
+<label>Product link<input name=address required type=text inputmode=url placeholder="Paste a link" autofocus></label>
+<label>Title (leave blank to find automatically)<input name=titleText maxlength=90></label>
+<label>Photo (optional)<input type=file name=photo accept="image/*"></label><small>Leave blank to look for a preview automatically.</small><label>Save to<select name=destination><option>Shortlist</option><option>Archive</option></select></label>
+<label>Wall<select name=wall><option>Thermostat wall</option><option>Corner wall</option></select></label>
+<p>Changes stay in this browser.</p>
+<div class=bar><button type=button onclick="entry.close()">Cancel</button><button type=submit>Add Art</button></div></form></dialog>
+<style>
+.studio{width:min(94vw,880px);max-width:94vw;padding:clamp(16px,4vw,34px);max-height:91dvh;border-radius:12px}
+.studio h2{margin:0;font-size:2rem}.studio h3{margin:18px 0 8px}
+.studio label{display:block;font-size:.94rem;min-width:0}
+.studio input,.studio select{display:block;margin-top:5px;width:100%;min-width:0;font:inherit;font-size:1rem;color:inherit;border:1px solid #bbb9ab;background:white;border-radius:6px;padding:10px}
+.studio button{min-height:44px}.studio .primary{background:#414836;color:white}
+.fields,.reviews{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.studio img{height:clamp(145px,28vh,290px);background:#eeece4}
+.studio .note{background:#eceee5;padding:16px;border-radius:8px;margin:16px 0;line-height:1.55}
+.studio p{margin:8px 0 14px}.studio svg{display:block;background:#f5f2ea}
+.studio [hidden]{display:none}.studio .bar:first-child{position:sticky;top:-1px;background:#faf9f5;z-index:2;padding:6px 0}
+.reviews>div{min-width:0;overflow-wrap:anywhere}.reviews.single{grid-template-columns:1fr}
+.studio fieldset{border:none;padding:0;min-width:0;margin:18px 0}.studio legend{font:1.45rem Georgia}
+@media(max-width:560px){.reviews{grid-template-columns:1fr}.fields{gap:10px}.studio h2{font-size:1.65rem}}
+</style>
+<dialog class=studio id=measure aria-label="Measurements">
+<div class=bar><h2>Measurements</h2><button onclick="measure.close()">Close</button></div>
+<div class="wallStep"><h3>1. Choose your wall</h3><div class=bar><div id=wallTabs role=group aria-label="Choose a wall"></div><button type=button id=addWall>+ Add wall</button></div></div>
+<div id=newWall hidden><p>Save the current wall before switching to keep any changes.</p><label>Wall name<input id=wallName maxlength=60 placeholder="Sideboard wall"></label><div class=bar><button id=createWall class=primary>Create wall</button><button id=cancelWall>Cancel</button></div></div>
+<form id=dimensions>
+<div><label hidden>Wall<select name=wallId><option>Thermostat wall</option><option>Corner wall</option></select></label><label>Units<select name=units><option value=in>Inches</option><option value=cm>Centimeters</option></select></label></div>
+<h3>2. Add a photo (optional)</h3><label style="padding:18px;border:2px dashed #969b86;background:#f0efe6;border-radius:10px"><b>+ Add a straight-on wall photo</b><br>Include the ceiling, floor and both sides.<input name=room type=file accept="image/*"></label>
+<style>
+#markWall,#cropBox,.mock{position:relative;margin:12px auto;width:100%;isolation:isolate;overflow:hidden}
+#markWall,#cropBox{cursor:crosshair;touch-action:manipulation}
+#measure .natural{display:block;width:100%;height:auto;margin:0}
+#markWall svg,#cropBox svg{position:absolute;inset:0;width:100%;height:100%;background:none;pointer-events:none}
+#measure .mock .printArt{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0;background:#f8f6ef;box-shadow:2px 5px 10px #20170e55;outline:1px solid #493a2960}
+#measure .printArt img{position:absolute;max-width:none;height:auto;margin:0;object-fit:fill}
+#cropBox{max-width:360px}
+#measure summary{cursor:pointer;padding:10px 0}
+#markStatus,#cropStatus{font-weight:600;color:#414836}
+#measure .bar{justify-content:flex-start}
+#measure>.bar{justify-content:space-between}
+#measure #newWall{background:#edece3;padding:16px;border-radius:8px;margin:10px 0}
+</style>
+<div id=calibrate hidden>
+<p>Mark the four corners of the measured section, from ceiling to floor. Tap clockwise, starting at the top left. Use the full height even if you’ve allowed for trim.</p>
+<div id=markStatus aria-live=polite></div>
+<div id=markWall><img id=roomPhoto class=natural alt="Wall photo"><svg></svg></div>
+<div class=bar><button type=button id=undoPoint>Undo point</button><button type=button id=resetWall>Start over</button></div>
+</div>
+<p>Use a photo showing all four corners. Photos and measurements stay in this browser.</p>
+<fieldset><legend>3. Measure the wall</legend>
+<p>Measure one clear section between trim, corners or switches. Exclude the thermostat. Use that section’s left edge for every horizontal measurement.</p>
+<div class=fields>
+<label>Clear width<input name=w></label><label>Floor to ceiling<input name=h></label>
+<label>Lowest usable height from floor<input name=low value=0></label><label>Clearance below ceiling<input name=topGap value=0></label>
+</div></fieldset>
+<fieldset><legend>4. Measure the table</legend>
+<label><input style="display:inline;width:auto" type=checkbox name=table checked> Include the table in this view</label>
+<div id=tableFields><p>Measure the side parallel to this wall. For a round table, use the diameter for both dimensions.</p>
+<div class=fields><label>Width along wall<input name=tw></label><label>Depth into room<input name=depth></label>
+<label>Floor to tabletop<input name=th></label><label>Wall to nearest table edge<input name=gap value=0></label>
+<label>Left edge of wall to table center (optional)<input name=center placeholder="Centered"></label>
+<label>Art alignment<select name=align><option value=table>Table center</option><option value=wall>Wall center</option></select></label></div></div></fieldset>
+<fieldset><legend>5. Choose artwork</legend><div class=fields>
+<label>Piece<select name=piece></select></label>
+<label>Shape<select name=shape><option value=auto>Best listed size or estimate</option><option value=1.5>Landscape 3:2</option><option value=1>Square</option><option value=0.6666667>Portrait 2:3</option><option value=custom>Exact framed size</option></select></label></div>
+<div class=fields id=exact hidden><label>Framed width<input name=fw></label><label>Framed height<input name=fh></label></div>
+<details id=cropPanel hidden><summary>Crop artwork for the wall preview</summary>
+<p>To remove the room around the art, tap the top left and bottom right corners of the frame.</p>
+<div id=cropStatus aria-live=polite></div><div id=cropBox><img class=natural id=cropImage alt="Choose the frame edges" referrerpolicy=no-referrer><svg></svg></div>
+<button type=button id=fullImage>Use full image</button></details>
+<p>For a set, include all frames and gaps in the overall size.</p></fieldset>
+<button class=primary>Save & Preview Placement</button><p id=issue role=alert></p>
+</form>
+<div hidden id=plan tabindex=-1></div>
+</dialog>
+<dialog class=studio id=critic aria-label="Art Advisor">
+<div class=bar><h2>Art Advisor</h2><button onclick="critic.close()">Close</button></div>
+<div class=fields><label>First piece<select id=one></select></label><label>Compare with<select id=two></select></label>
+<label>Placement<select id=which><option>Thermostat wall</option><option>Corner wall</option></select></label>
+<label>What matters most?<select id=goal><option>Balance with the room</option><option>A quieter room</option><option>A focal point</option><option value="own">+ Add your own</option></select></label></div>
+<form id="ownPriority" hidden><label>Your priority<input id="priorityInput" required maxlength="90" placeholder="Warm colors and texture"></label><button class="primary" style="margin:10px 0">Save priority</button></form>
+<div id=verdict aria-live=polite></div><div id=reviews class=reviews></div>
+<button class=primary id=place>Measurements & elevation</button>
+</dialog>
+<style>@media print{body>*:not(#measure),#measure>form,#measure>.bar,#plan button{display:none!important}#measure[open]{position:static;width:100%;max-height:none;overflow:visible;padding:0}#measure::backdrop{background:white}}</style>
+<style>
+.artStage{width:100%;display:block;margin:0 auto 12px;background:#eeeae3}
+#reviews .artStage{height:245px}
+.sizeTip{font-size:.96rem;background:#efeee5;padding:12px;margin:12px 0;border-radius:8px}
+#shareBox a,#past a{overflow-wrap:anywhere}
+#past a{display:block;padding:10px 0}
+#ballot .actions button:first-child{width:auto;margin:0}
+#ballot article{border-top:1px solid #ccc8bc;padding-top:16px}
+#ballot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px}
+#ballot .artStage{height:270px}
+#ballot .actions{align-items:center}
+#ballot article>.voteImage{height:270px;object-fit:contain}
+#ballot article p{margin:10px 0}
+#pollBar{position:sticky;bottom:0;background:#faf9f5;padding:15px 0;z-index:3}
+</style>
+<dialog id=shareBox class=studio aria-label="Share artwork">
+<div class=bar><h2 id=shareTitle>Share this list</h2><button onclick="by('shareBox').close()">Close</button></div>
+<p id=shareDesc></p>
+<details><summary>Included artwork</summary><ol id=included></ol></details>
+<p>Anyone with the link can vote and see totals. The snapshot includes titles, product links and shop previews. Personal uploads, wall photos and measurements stay private.</p>
+<button id=generate class=primary>Create voting link</button>
+<div id=ready hidden><label>Voting link<input readonly id=shareURL></label><div class=actions><button id=copyURL>Copy link</button><button id=sendURL>Share with a friend</button><a id=results target=_blank rel=noopener>View votes</a></div></div>
+<p role=status id=shareStatus></p><div id=past></div>
+</dialog>
+<style>
+.viewBar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 20px}
+.viewBar button,.viewBar select{border:1px solid #cbc9bd;border-radius:24px;padding:10px 15px;font:inherit;color:inherit;max-width:100%}
+.viewBar select{margin-right:auto;background:#fff}
+.viewBar button[aria-pressed=true]{color:white}
+.description{font-size:.95rem;line-height:1.65;color:#525342;margin:8px 0}
+.description b{font-weight:600;margin-right:6px}
+article .artStage{height:auto;aspect-ratio:1;margin:0}
+main.listMode,main.short.listMode{display:flex;flex-direction:column;gap:25px}
+main.listMode article{display:grid;grid-template-columns:minmax(130px,28%) minmax(0,1fr);column-gap:24px;align-content:start;border-bottom:1px solid #ccc8bc;padding-bottom:22px}
+main.listMode article>*{grid-column:2}
+main.listMode article>:first-child{grid-column:1;grid-row:1 / span 9;align-self:start}
+main.listMode .heart{grid-column:1}
+@media(max-width:650px){main.listMode article{grid-template-columns:105px minmax(0,1fr);column-gap:12px}main.listMode article>:first-child{grid-row:1/4}main.listMode article>:is(p,.actions,.sizeTip){grid-column:1/-1}main.listMode .heart{top:0;right:0;width:34px;height:34px}}
+</style>
+<dialog class=studio id=tryRoom aria-label="Try on wall">
+<div class=bar><h2>Try on wall</h2><button onclick="by('tryRoom').close()">Close</button></div>
+<div class=fields><label>Room photo<select id=scene></select></label><label>Artwork<select id=tryPiece></select></label></div>
+<div class=bar style="margin:12px 0"><button id=earlier>Previous piece</button><button id=later class=primary>Next piece</button></div>
+<div id=photoFrame>
+<div class=mock id=sceneView hidden><img id=scenePhoto class=natural alt="Your room"><div class=printArt id=sceneArt></div></div>
+<label id=dropZone>+ Add straight-on wall photos<input id=photosIn type=file multiple accept="image/*"></label>
+</div>
+<p id=photoGuide role=status></p>
+<details><summary>Fine-tune placement</summary><label>Across<input id=across type=range min=5 max=95></label><label>Height from top<input id=down type=range min=5 max=95></label><label>Width in photo (%)<input id=extent type=range min=8 max=85></label><button id=autoPlace>Auto place</button></details>
+<p>Photo previews estimate scale. Use a measured wall to check sizes.</p>
+<button id=goMeasure>Measurements & scaled preview</button>
+</dialog>
+<style>
+#dropZone{border:2px dashed #908e7f;border-radius:10px;padding:18px;background:#f2f0e7;cursor:pointer}
+#sceneView{max-width:670px}
+#sceneArt{position:absolute;transform-origin:0 0;left:0;top:0;box-shadow:1px 3px 8px #25180866;outline:1px solid #735b40;background:#eee8da;overflow:hidden}
+#sceneArt svg{margin:0;width:100%;height:100%;display:block}
+#tryRoom input[type=range]{padding:0;accent-color:#414836}
+#sceneView:not([hidden])+#dropZone{border:none;padding:5px;background:transparent;text-decoration:underline}
+#sceneView:not([hidden])+#dropZone input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<style>#tryRoom #scenePhoto{display:block;width:100%;height:auto;margin:0}#sceneView{width:100%;margin:10px auto}#sceneArt svg{background:transparent}#tryRoom .bar:first-child{position:static}</style>
+<style>
+</style>
+<style>
+.displayModes{display:flex;margin-left:auto;align-items:center}
+.subtitleRow .displayModes button{display:grid;place-items:center;width:40px;height:42px;padding:0;border:0;background:transparent;color:#908e84;border-radius:5px}
+.subtitleRow .displayModes button[aria-pressed=true]{color:#414836;background:transparent}
+.displayModes svg{width:18px;height:18px;background:none;margin:0;fill:currentColor}
+.displayModes button:focus-visible{outline:2px solid #414836}
+.subtitleRow .displayModes button:hover{background:#eceae2}
+.viewBar{margin:0 0 16px;gap:6px;border-top:1px solid #dedbd0;padding-top:12px}
+.viewBar>button{font-size:.94rem;padding:9px 14px}
+.viewBar>select:not([hidden]){order:2;flex-basis:100%}
+@media(max-width:540px){.viewBar{gap:3px}.viewBar>button{font-size:.875rem;padding:9px 6px;border:0;background:transparent}.viewBar>button[aria-pressed=true]{color:#39452c;box-shadow:inset 0 -2px #414836;border-radius:0}.subtitleRow .displayModes button{width:32px}.viewBar>button svg{display:none}}
+</style>
+<style>
+.subtitleRow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:8px}
+.mast .subtitleRow p{grid-column:2;margin:0}
+.subtitleRow .displayModes{grid-column:3;justify-self:end}
+.subtitleRow .displayModes button{cursor:pointer}
+@media(max-width:550px){.mast .subtitleRow p:before,.mast .subtitleRow p:after{display:none}.mast .subtitleRow p{font-size:clamp(1rem,4.6vw,1.3rem)}}
+@media(max-width:410px){.subtitleRow{grid-template-columns:1fr auto;gap:4px}.mast .subtitleRow p{grid-column:1;text-align:left}.subtitleRow .displayModes{grid-column:2}}
+</style>
+<style>
+:root{--display:"Bodoni 72",Didot,"Bodoni MT","Times New Roman",serif;--book:Baskerville,"Iowan Old Style","Palatino Linotype",Georgia,serif;--ui:"Avenir Next",Avenir,"Helvetica Neue",system-ui,sans-serif}
+body{font-family:var(--ui)}
+.mast h1{font-family:var(--display);font-weight:400;letter-spacing:-.036em;line-height:1.09}
+.mast .subtitleRow p{font-family:var(--book);font-style:italic;letter-spacing:.005em}
+#top .client span,h2,h3,.studio legend{font-family:var(--book)}
+#top .client b,header b,small{font-family:var(--ui);font-weight:600;letter-spacing:.13em}
+article h3{font-size:clamp(1.42rem,2vw,1.85rem);line-height:1.13;letter-spacing:-.015em}
+nav button,.actions button,.viewBar button,.studio button,#top a{font-family:var(--ui);font-weight:500}
+</style>
+<style>
+button:has(>.plusMark){display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+.plusMark{font:700 1.8rem/.7 Arial,sans-serif;color:#596433}
+.add .plusMark{color:#f7e4a5}
+</style>
+<style>
+#shareList{display:inline-flex;align-items:center;gap:5px;min-height:42px}
+#shareList svg{display:block;width:18px;height:18px;background:transparent;margin:0}
+</style>
+<style>
+#favoriteTab{display:grid;place-items:center;padding:0;width:42px;height:42px}
+#favoriteTab svg{display:block;width:21px;height:21px;margin:0;background:transparent}
+#favoriteTab[aria-pressed=true] svg{fill:currentColor}
+</style>
+<style>
+.pickBox{display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:8px 0;font-size:1rem}
+.pickBox input{width:20px;height:20px;accent-color:#414836;margin:0}
+main article.chosen{outline:2px solid #65714f;outline-offset:5px;background:#eff0e7;border-radius:4px}
+#pickBar{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;background:#fffdf7;box-shadow:0 4px 25px #24291935;border:1px solid #c4c7b9;border-radius:18px;padding:10px;width:max-content;max-width:96vw}
+#pickBar[hidden]{display:none}#pickBar button{padding:10px;border-radius:24px;min-height:42px}#pickBar button:not(:last-child){background:#414836;color:white}body:has(#pickBar:not([hidden])){padding-bottom:160px}
+</style>
+<div id=pickBar hidden aria-live=polite><button id=compareCount onclick="compareChosen()"></button><button id=wallCount onclick="tryWall()"></button><button onclick="chosen.clear();wallPicks.clear();syncChosen();draw()">Clear both</button></div>
+<style>.pickChoices{display:flex;flex-wrap:wrap;gap:0 16px}.pickChoices label{min-height:42px;font-size:.94rem}.pickChoices label:has(:checked){font-weight:600}#pickBar button[hidden]{display:none}</style>
+<style>
+#shareList{margin-left:auto;white-space:nowrap}
+@media(max-width:400px){.viewBar{gap:1px}.viewBar>button{padding-inline:3px;font-size:.81rem}#favoriteTab{width:32px}#shareList{gap:3px}}
+</style>
+<style>
+#advisorAction{margin-left:auto}
+.studioCredit{flex:0 0 100%;text-align:center;color:#60684e;font:500 .875rem/1.6 var(--ui);letter-spacing:.19em;text-transform:uppercase;padding:20px 0 6px}
+@media(max-width:590px){body>nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}body>nav button{padding-inline:4px}#advisorAction{justify-self:stretch;margin:0}}
+</style>
+<style>
+.actions button.pieceShare{display:inline-grid;place-items:center;padding:0;width:44px;height:44px;border:0}
+.actions .pieceShare svg{width:21px;height:21px;background:transparent;margin:0}
+.actions .pieceShare:hover{background:#eceae2}
+</style>
+<style>
+.actions.cardTools{gap:2px;align-items:center;margin-top:10px;border-top:1px solid #dedbd0;padding-top:4px}
+.actions.cardTools button{border:0;width:42px;height:44px;display:grid;place-items:center;padding:0;color:#49523d}
+.cardTools svg{width:21px;height:21px;background:transparent;margin:0}
+.cardTools button:hover,.cardTools button:focus-visible{background:#e4e7db}
+</style>
+<style>
+main article .heart,main.listMode article .heart{left:0;right:auto;top:0;width:42px;height:42px;display:grid;place-items:center;padding:0}
+main .heart svg{width:21px;height:21px;background:none;margin:0}
+main .heart[aria-pressed=true] svg{fill:currentColor}
+</style>
+<style>
+#reviews>div>b{display:block;margin:12px 0 18px;line-height:1.4}
+#reviews>div>button{display:block;margin-top:18px}
+body select,body .studio select,body .viewBar select,body #entry select{appearance:none;-webkit-appearance:none;padding:12px 44px 12px 14px;text-overflow:ellipsis;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23414836' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}
+#critic .fields{gap:18px 22px}
+@media(max-width:540px){#critic .fields{grid-template-columns:1fr}}
+</style>
+
+<style>
+#measure .wallChoice{grid-template-columns:minmax(0,2fr) minmax(130px,1fr);align-items:end;background:#eeeee6;padding:16px;border-radius:10px}
+#measure .wallChoice label:first-child{font-weight:600}
+#measure .wallChoice select{font-weight:400}
+body .studio summary{padding:12px 16px;list-style:none;display:flex;align-items:center;gap:14px}
+body .studio summary::-webkit-details-marker{display:none}
+body .studio summary:before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);flex-shrink:0}
+body .studio details[open]>summary:before{transform:rotate(45deg)}
+@media(max-width:560px){#measure .wallChoice,.studio .fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.wallStep{padding:16px;background:#eeeee6;border-radius:12px;margin:16px 0}
+#measure .wallStep h3{margin-top:0}
+#wallTabs{display:flex;flex-wrap:wrap;gap:8px}
+#wallTabs button{background:white;border:1px solid #83896f}
+#wallTabs button[aria-pressed=true]{background:#414836;color:white}
+#measure .helpToggle{min-height:30px;width:30px;padding:0;vertical-align:middle;margin-left:6px;color:#414836;font-weight:600;border:1px solid #91967e;background:#faf9f5}
+#measure .fieldHelp{display:block;font-size:.92rem;line-height:1.45;padding:10px;margin:6px 0;background:#eeeee6;border-radius:6px}
+#measure .fieldHelp[hidden]{display:none}
+</style>
+
+<script>
+const urls=["https://montcarta.com/products/shoreline-echo-textured-beige-wabi-sabi-junepicks","https://www.etsy.com/listing/1791926821/large-white-canvas-abstract-painting","https://wabiwallart.com/products/textured-wabi-sabi-distressed-gold-relief-painting-ev-0512","https://www.etsy.com/listing/4357615022/beige-and-gold-minimalist-painting-above","https://www.etsy.com/listing/1868894365/aesthetic-boho-wall-art-extra-large","https://ymipainting.com/products/abstract-wall-art_yx0892","https://www.etsy.com/listing/1358248520/wabi-sabi-brown-abstract-art-3d-texture","https://montcarta.com/products/horizontal-textured-abstract-relief-blocks-neutral-julypicks","https://www.etsy.com/listing/4608686947/minimalist-cream-beige-ocean-wave","https://www.etsy.com/listing/4582149156/textured-ocean-wave-canvas-art-neutral","https://www.etsy.com/listing/4635267052/blush-pink-abstract-canvas-wall-art","https://www.etsy.com/listing/1466068171/gold-abstract-painting-original-pink","https://www.etsy.com/listing/4426917461/framed-abstract-print-muted-blush-pink","https://www.etsy.com/listing/4525253364/abstract-brushstroke-canvas-wall-art","https://www.etsy.com/listing/4640202509/mauve-and-blush-abstract-canvas-wall-art","https://www.etsy.com/listing/4579998879/beige-marble-abstract-canvas-print-blush","https://www.etsy.com/listing/4429611729/large-japandi-abstract-canvas-wall-art","https://www.etsy.com/listing/4449106788/modern-minimalist-textured-canvas","https://www.etsy.com/listing/4320113400/large-canvas-wall-art-pink-blush-peach","https://www.etsy.com/listing/4609854065/large-abstract-oil-painting-pastel-pink","https://corinnemelanie.co/products/pacifica-earth-i-cable-beach-portrait","https://www.westelm.com/products/sunrise-abstract-framed-canvas-wall-art-d16094/","https://www.etsy.com/listing/4381424832/abstract-sunset-pastel-pink-gold-horizon","https://www.etsy.com/listing/4648914351/blush-pink-textured-abstract-oil"],names=['Shoreline Echo · Set of three','Ivory folds','Gold leaf relief','Beige & gold wash','Soft earth tones','Sand relief','Woven texture · Pair','White Current','Cream wave · Pair',"Ocean wave","Dusty rose & mauve","Pink & gold leaf","Muted blush & gold","Blush & cream brushstrokes","Mauve watercolor","Blush marble","Blush & gold · Dark frame","Peach ridges","Blush & peach","Pastel color blocks","Pacifica Earth I · Cable Beach","Sunrise Abstract","Pastel sunset","Blush & cream impasto"],shops=['MontCarta','Etsy','WABI Wall Art','Etsy','Etsy','YMI Painting','Etsy','MontCarta','Etsy',"Etsy · Original pick","Etsy","Etsy","Etsy","Etsy","Etsy","Etsy","Etsy","Etsy","Etsy","Etsy","Corinne Melanie","West Elm","Etsy","Etsy"],order=[9,13,23,20,10,12,21,17,14,11,15,18,19,22,16,7,4,0,2,5,1,6,3,8],main=document.querySelector('main'),dlg=document.querySelector('dialog'),tabs=[...document.querySelectorAll('body > nav button')];
+let mode=0,shown=[],current,fav=new Set();try{fav=new Set(JSON.parse(localStorage.artPicks||'[]'))}catch{}
+const picks=[13,23,20,9],corner=[2,5,11,12,14,15,16,17,18,19,20,21,23]
+const notes={
+9:'The original choice for comparison. The crest stands out against the pale background, and the light wood frame picks up the dining table.',
+13:'My pick for the thermostat wall. The pale sweep has the movement of the original wave, and the wide shape follows the line of the dining table.',
+23:'For the corner wall if you love texture. The raised edges would catch the pendant light, and the deeper clay tones pick up the wood chairs.',
+20:'The quietest choice for the corner. Soft overlapping shapes and sandy pinks bring warmth to the white walls while keeping the glass pendants in focus.'}
+let sub=0
+const folders=document.querySelector('#folders'),filters=[...folders.querySelectorAll('button')]
+filters.forEach((b,n)=>b.onclick=()=>{sub=n;draw()})
+
+const entry=document.querySelector('#entry'),form=entry.querySelector('form'),base=urls.length
+const add=document.createElement('button')
+add.className='add'
+add.innerHTML='<span class=plusMark>+</span> Add Art'
+tabs[0].parentNode.append(add)
+add.onclick=openEntry
+function openEntry(){
+ form.reset()
+ form.address.setCustomValidity('')
+ form.destination.selectedIndex=mode===1?1:0
+ form.wall.selectedIndex=mode===1&&sub===2?1:0
+ entry.showModal()
+}
+const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let links=[]
+function register(item){
+ const i=urls.length,host=new URL(item.url).hostname.replace(/^www[.]/,'')
+ urls.push(item.url)
+ shops.push(escapeText(host))
+ let saved=''
+ try{saved=localStorage.getItem('artTitle:'+item.url)||''}catch{}
+ let slug=''
+ try{
+ const path=decodeURIComponent(new URL(item.url).pathname).split('/').filter(Boolean).pop()||''
+ if(/[a-z]{2}[-_][a-z]{2}/i.test(path))slug=path.replace(/\.[a-z]{2,5}$/i,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase())
+ }catch{}
+ names.push(escapeText(item.title||saved||slug||host))
+ if(!item.title&&!saved)queueMicrotask(()=>loadTitle(i))
+ order.unshift(i)
+ if(item.corner)corner.push(i)
+}
+try{
+ const data=JSON.parse(localStorage.sarahArt)
+ links=data.links
+ links.forEach(register)
+ picks.splice(0,picks.length,...data.picks)
+}catch{}
+function persist(){
+ try{localStorage.sarahArt=JSON.stringify({links,picks})}
+ catch{alert('Changes are visible for now, but this browser could not save them.')}
+ draw()
+}
+form.address.oninput=()=>form.address.setCustomValidity('')
+form.onsubmit=e=>{
+ e.preventDefault()
+ const raw=form.address.value.trim()
+ let url
+ try{
+ url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw)?raw:'https://'+raw)
+ if(!['http:','https:'].includes(url.protocol)||!url.hostname.includes('.')||url.username||url.password)throw Error()
+ }catch{form.address.setCustomValidity('Enter a valid web link.');form.address.reportValidity();return}
+ const item={url:url.href,title:form.titleText.value.trim(),corner:!!form.wall.selectedIndex}
+ links.push(item)
+ register(item)
+ mode=form.destination.selectedIndex
+ if(!mode)picks.unshift(urls.length-1)
+ sub=0
+ if(form.photo.files[0]){
+ photos.set(urls.length-1,'')
+ upload(urls.length-1,form.photo.files[0])
+ }
+ entry.close()
+ persist();metric('art_added')
+ tabs[mode].scrollIntoView({block:'start'})
+}
+function moveArt(i,first=false){
+ const at=picks.indexOf(i)
+ if(at>=0)picks.splice(at,1)
+ if(first||at<0)picks.unshift(i)
+ persist()
+}
+const photos=new Map(),pending=new Set()
+function photoKey(i){return '/saved-photo/'+i+'?link='+encodeURIComponent(urls[i])}
+async function upload(i,file){
+ if(!file)return
+ try{
+ const bitmap=await createImageBitmap(file)
+ const scale=Math.min(1,1440/Math.max(bitmap.width,bitmap.height))
+ const canvas=document.createElement('canvas')
+ canvas.width=Math.max(1,Math.round(bitmap.width*scale))
+ canvas.height=Math.max(1,Math.round(bitmap.height*scale))
+ const ctx=canvas.getContext('2d')
+ ctx.fillStyle='white'
+ ctx.fillRect(0,0,canvas.width,canvas.height)
+ ctx.drawImage(bitmap,0,0,canvas.width,canvas.height)
+ bitmap.close()
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.88))
+ const src=URL.createObjectURL(blob)
+ try{await (await caches.open('art-photos')).put(photoKey(i),new Response(blob))}
+ catch{alert('The photo will only appear until you reload. Browser storage is unavailable.')}
+ if(photos.get(i)?.startsWith('blob:'))URL.revokeObjectURL(photos.get(i))
+ photos.set(i,src)
+ draw()
+ }catch{alert('Could not read that photo. Try a JPEG or PNG.')}
+}
+function cleanLink(raw){
+ const u=new URL(raw)
+ u.hash=''
+ for(const k of [...u.searchParams.keys()])if(/^(utm_|gclid$|fbclid$|gad_|stkn$|_pos$|_sid$|_ss$)/i.test(k))u.searchParams.delete(k)
+ return u
+}
+function productFeed(u){
+ const m=u.pathname.match(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)(?:\/collections\/[^/]+)?\/products\/([\w-]+)\/?$/i)
+ return m?new URL(m[1]+'/products/'+m[2]+'.js',u).href:null
+}
+function extract(text,u){
+ const sizes=new Set()
+ function collect(v){if(typeof v==='string'&&v.length<160&&/\d.{0,8}[×x]\s*\d/i.test(v)&&sizes.size<120)sizes.add(v)}
+ const found=new Set()
+ let title='',social=''
+ function tidy(value){
+ if(typeof value!=='string')return ''
+ const t=value.replace(/<[^>]*>/g,' ').replace(/&(?:amp|#38);/gi,'&').replace(/&quot;/gi,'"').replace(/&(?:apos|#39|#x27);/gi,"'").replace(/&nbsp;/gi,' ').replace(/\s+/g,' ').trim()
+ return /^(access denied|just a moment|please wait|captcha|forbidden|not found|404|robot check|security check|attention required|verify you|sign in|are you human)/i.test(t)?'':t.slice(0,180)
+ }
+ function add(x){
+ if(!x||found.size>=8)return
+ if(Array.isArray(x)){x.slice(0,4).forEach(add);return}
+ if(typeof x==='object'){add(x.contentUrl||x.src||x.url);return}
+ if(typeof x!=='string')return
+ try{
+ const url=new URL(x.replace(/&(?:amp|#38);/gi,'&').replace(/&#x2F;/gi,'/'),u)
+ if(!/^https?:$/.test(url.protocol)||url.username||url.password||url.port||!/^([a-z0-9-]+\.)+[a-z]{2,63}$/.test(url.hostname)||/\.(local|internal|localhost|lan|home)$/.test(url.hostname))return
+ url.protocol='https:'
+ found.add(url.href)
+ }catch{}
+ }
+ function product(p){
+ if(Array.isArray(p)){p.slice(0,50).forEach(product);return}
+ if(!p||typeof p!=='object')return
+ if(p['@graph'])product(p['@graph'])
+ if(p.product)product(p.product)
+ if(/Product|VisualArtwork|Painting/i.test(p['@type'])||p.variants||p.featured_image||p.images){
+ if(Array.isArray(p.options))for(const o of p.options)if(/size|dimension/i.test(o?.name)&&Array.isArray(o.values))o.values.forEach(collect)
+ if(Array.isArray(p.variants))for(const v of p.variants)if(v?.available!==false)collect(v?.title)
+ if(p.size)collect(p.size)
+ if(!title)title=tidy(p.title||p.name)
+ const variant=u.searchParams.get('variant')
+ if(variant&&Array.isArray(p.variants))add(p.variants.find(v=>String(v.id)===variant)?.featured_image)
+ add(p.featured_image);add(p.image);add(p.images)
+ }
+ }
+ if(/^\s*[{[]/.test(text))try{product(JSON.parse(text))}catch{}
+ for(const m of text.matchAll(/<script\b[^>]*(?:ld\+json|application\/json)[^>]*>([\s\S]*?)<\/script>/gi)){
+ try{product(JSON.parse(m[1]))}catch{}
+ }
+ const other=[]
+ for(const [tag] of text.matchAll(/<(?:meta|link|img)\s[^>]{1,8192}>/gi)){
+ const a={}
+ for(const [,key,,value] of tag.matchAll(/([\w:-]+)\s*=\s*(["'])(.*?)\2/gs))a[key.toLowerCase()]=value
+ if(!social&&/^(og:title|twitter:title)$/i.test(a.property||a.name||''))social=tidy(a.content)
+ if(/^(og:image(:url|:secure_url)?|twitter:image(:src)?|image|image_src)$/i.test(a.property||a.name||a.itemprop||a.rel||''))add(a.content||a.href||a.src)
+ if(/^<img/i.test(tag)&&/product[-_ ]?(image|photo|media|gallery|main)|listing[-_ ]?image/i.test(tag)&&!/thumb|placeholder|logo/i.test(tag))other.push(a['data-src']||a.src)
+ }
+ other.slice(0,3).forEach(add)
+ const heading=tidy(text.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1])
+ const page=tidy(text.match(/<title\b[^>]*>([^<]*)/i)?.[1]).split(/\s+[|–]\s+/)[0]
+ for(const m of text.matchAll(/<option\b[^>]*>([^<]{1,160})<\/option>/gi))collect(tidy(m[1]))
+ return {sizes:[...sizes],images:[...found],title:title||social||heading||page||''}
+}
+
+const requests=new Map()
+function sources(i){
+ if(!requests.has(i))requests.set(i,createSources(cleanLink(urls[i])))
+ return requests.get(i)
+}
+function createSources(u){
+ const feed=productFeed(u)
+ async function direct(link){
+ const response=await fetch(link,{credentials:'same-origin',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)})
+ if(!response.ok)return []
+ if(response.headers.get('content-type')?.startsWith('image/'))return [response.url]
+ const reader=response.body.getReader(),decoder=new TextDecoder()
+ let text=''
+ try{while(text.length<1600000){const part=await reader.read();if(part.done)break;text+=decoder.decode(part.value,{stream:true})}}finally{reader.cancel().catch(()=>{})}
+ return extract(text,u)
+ }
+ return [
+ ()=>feed?direct(feed):[],
+ async()=>await (await fetch('https://sarah-dining-art-7kx4.freemoon4.chatgpt.site/render/art/details',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href}),signal:AbortSignal.timeout(9000)})).json(),
+ ()=>direct(u.href)
+ ].map(get=>{let promise;return ()=>promise??=Promise.resolve().then(get)})
+
+}
+async function loadTitle(i){
+ for(const get of sources(i)){
+ try{
+ const data=await get()
+ if(!data.title)continue
+ const title=data.title.replace(/^["“]([^"”]+)["”]/,'$1')
+ names[i]=escapeText(title)
+ try{localStorage.setItem('artTitle:'+urls[i],title)}catch{}
+ draw()
+ if(dlg.open&&shown[current]===i)dlg.querySelector('h3').textContent=title
+ return
+ }catch{}
+ }
+}
+async function discover(raw,i){
+ const u=cleanLink(raw),seen=new Set()
+ const match=urls.slice(0,base).findIndex(x=>{const v=new URL(x);return v.hostname===u.hostname&&v.pathname===u.pathname})
+ const key='artPreview:'+u.href
+ if(match>=0&&!u.searchParams.has('variant'))return match+'.jpg'
+ async function choose(list){
+ for(const url of list){
+ if(seen.has(url)||seen.size>=5)continue
+ seen.add(url)
+ const img=new Image()
+ img.referrerPolicy='no-referrer'
+ img.src=url
+ if(await Promise.race([img.decode().then(()=>img.naturalWidth>=100&&img.naturalHeight>=100,()=>false),new Promise(r=>setTimeout(()=>r(false),4000))])){
+ try{localStorage.setItem(key,url)}catch{}
+ return url
+ }
+ }
+ }
+ try{const cached=localStorage.getItem(key);if(cached){const src=await choose([cached]);if(src)return src}}catch{}
+ for(const get of sources(i)){
+ if(photos.has(i))break
+ try{const data=await get();const src=await choose(data.images||data);if(src)return src}catch{}
+ }
+ return match>=0?match+'.jpg':''
+}
+async function preview(i){
+ if(pending.has(i)||photos.has(i))return
+ pending.add(i)
+ let src=''
+ try{
+ try{const saved=await (await caches.open('art-photos')).match(photoKey(i))
+ if(saved)src=URL.createObjectURL(await saved.blob())}catch{}
+ if(!src){
+ src=await discover(urls[i],i)
+ }
+ }catch{}
+ pending.delete(i)
+ if(!photos.has(i)){photos.set(i,src);draw()}
+}
+function picture(i){
+ if(i<base)return i+'.jpg'
+ return photos.get(i)
+}
+function picker(i,label){
+ return `<button onclick="this.nextElementSibling.click()">${label}</button><input hidden type=file accept="image/*" onchange="upload(${i},this.files[0]);this.value=''">`
+}
+function cover(i){
+ const src=picture(i)
+ if(src&&vertical(i))return `<button onclick="zoom(${i})" aria-label="Enlarge artwork">${stage(i)}</button>`
+ if(src)return `<button onclick="zoom(${i})" aria-label="Enlarge artwork"><img src="${escapeText(src)}" alt="${names[i]}" referrerpolicy=no-referrer ${i>=base?'onerror="photos.set('+i+',false);draw()"':''}></button>`
+ preview(i)
+ return `<div class=tile><div>${photos.has(i)?'No preview available':'Looking for artwork…'}</div><div class=actions><span hidden></span>${picker(i,'Upload photo')}</div></div>`
+}
+
+function cardTools(i){
+ const icon=(label,fn,path)=>`<button type="button" title="${label}" aria-label="${label}" onclick="${fn}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg></button>`
+ const folder='M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z'
+ return '<div class="actions cardTools"><span hidden></span>'+
+ icon('Art Advisor','openCritic('+i+')','M3 4H21V17H10L5 21V17H3ZM7 9H17M7 13H13')+
+ icon('Share','shareArt('+i+')','M12 15V2M7 7L12 2L17 7M7 10H4V21H20V10H17')+
+ (i>=base&&picture(i)?icon('Change photo','this.nextElementSibling.click()','M10 20H3V4H21V10M3 16L9 10L12 13M16 8a1 1 0 1 0 .01 0M22 16a5 5 0 1 0 0 4M22 13V16H19')+`<input type=file hidden accept="image/*" onchange="upload(${i},this.files[0]);this.value=''">`:'')+
+ (picks.includes(i)?icon('Move to archive','moveArt('+i+')',folder+'M8 11H16M10 14H14'):icon('Add to shortlist','moveArt('+i+')',folder+'M9 13H15M12 10V16'))+
+ (mode===0&&i!==picks[0]?icon('Move to top','moveArt('+i+',true)','M4 3H20M5 8H19V11H5ZM5 16H19M5 21H19'):'')+'</div>'
+}
+function draw(){
+tabs.forEach((t,n)=>t.setAttribute('aria-pressed',n===mode))
+tabs[0].textContent='Shortlist · '+picks.length
+tabs[1].lastChild.textContent='Archive · '+(urls.length-picks.length)
+
+main.classList.toggle("short",mode===0);folders.hidden=mode!==1
+filters.forEach((b,n)=>b.setAttribute('aria-pressed',sub===n))
+shown=mode===0?picks:order.filter(i=>mode===2?fav.has(i):!picks.includes(i)&&(sub===0||(sub===3?i>=10:sub===(corner.includes(i)?2:1))))
+main.innerHTML=shown.map(i=>`<article class="${(chosen.has(i)||wallPicks.has(i))?'chosen':''}">${cover(i)}<button class=heart aria-pressed="${fav.has(i)}" aria-label="Favorite ${names[i]}" onclick="savePick(${i})">${tabs[2].querySelector('svg').outerHTML}</button><div class=pickChoices><label class=pickBox><input type=checkbox ${chosen.has(i)?"checked":""} onchange="toggleChosen(this,${i},chosen)" aria-label="Compare ${names[i]}">Compare</label><label class=pickBox><input type=checkbox ${wallPicks.has(i)?"checked":""} onchange="toggleChosen(this,${i},wallPicks)" aria-label="See on wall ${names[i]}">See on wall</label></div><div class=bar><small>${shops[i]}</small><a href="${escapeText(urls[i])}" target=_blank rel=noopener>View product</a></div><h3>${names[i]}</h3>${describe(i)}<div class=sizeTip data-size-id="${i}" hidden></div>${mode===0&&notes[i]?"<p>"+notes[i]+"</p>":""}${cardTools(i)}</article>`).join('')||(mode!==2?'<p>No art here yet. Add a link or move a piece from another list.</p>':'<p>Tap a heart to save a piece here.</p>');refreshTips()}
+function savePick(i){if(fav.has(i))fav.delete(i);else fav.add(i);try{localStorage.artPicks=JSON.stringify([...fav])}catch{}draw()}
+tabs.forEach((b,n)=>b.onclick=()=>{mode=n;sub=0;tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));draw()})
+function zoom(i){if(!picture(i))return;current=shown.indexOf(i);dlg.querySelector('img').src=picture(i);dlg.querySelector('img').alt=dlg.querySelector('h3').textContent=main.querySelectorAll('article h3')[current].textContent;dlg.querySelector('a').href=urls[i];dlg.querySelector('svg')?.remove();dlg.querySelector('img').hidden=vertical(i);dlg.querySelector('img').style.display=vertical(i)?'none':'block';if(vertical(i))dlg.querySelector('img').insertAdjacentHTML('afterend',stage(i,picture(i),true,'style="height:58vh"'));if(!dlg.open)dlg.showModal()}
+function step(n){let j=current;do{j=(j+n+shown.length)%shown.length}while(j!==current&&!picture(shown[j]));zoom(shown[j])}
+prev.onclick=()=>step(-1);next.onclick=()=>step(1);closeBtn.onclick=()=>dlg.close();dlg.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+const by=id=>document.getElementById(id)
+const measure=by('measure'),critic=by('critic'),formM=by('dimensions'),f=formM.elements,plan=by('plan')
+const allIds=()=>[...new Set([...picks,...order])]
+function options(selected,skip=-1){
+ return allIds().filter(i=>i!==skip).map(i=>`<option value="${i}" ${i===selected?'selected':''}>${names[i]}</option>`).join('')
+}
+function toolButton(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;tabs[0].parentNode.append(b)}
+toolButton('Measurements',()=>openMeasure());tabs[0].parentNode.lastElementChild.innerHTML='<span class=plusMark>+</span> Measurements'
+
+const numeric=[...formM.querySelectorAll('input:not([type])')]
+for(const el of numeric){el.type='number';el.step='any';el.inputMode='decimal';el.min=['low','topGap','gap','center'].includes(el.name)?0:0.01;el.required=el.name!=='center'}
+function toggle(){
+ by('tableFields').hidden=!f.table.checked
+ by('exact').hidden=f.shape.value!=='custom'
+ numeric.forEach(el=>el.disabled=!!el.closest('[hidden]:not(dialog)'))
+}
+let unit='in',roomUrl='',wallPhoto=null,readId=0
+function openMeasure(wall=0,id){
+ measure.showModal();loadWall(wall,id);measure.scrollTop=0
+}
+function wallKey(){return 'diningWallV1-'+f.wallId.selectedIndex}
+function showPhoto(blob){
+ if(roomUrl)URL.revokeObjectURL(roomUrl)
+ roomUrl=blob?URL.createObjectURL(blob):''
+ by('calibrate').hidden=!blob
+ if(blob){by('roomPhoto').src=roomUrl;mockup()}
+}
+function loadWall(wall,id){
+ const seq=++readId
+ geometry=null;by('newWall').hidden=true;by('cropPanel').open=false
+ formM.reset();f.wallId.selectedIndex=wall;refreshWallTabs()
+ let data={}
+ try{data=JSON.parse(localStorage.getItem(wallKey()))||{}}catch{}
+ for(const el of numeric)el.value=data[el.name]??el.defaultValue
+ unit=f.units.value=data.units||'in'
+ f.table.checked=data.table??!wall
+ f.align.value=data.align||'table'
+ f.shape.value=id!=null&&id!==data.piece?'auto':data.shape||'auto'
+ f.piece.innerHTML='<option value="-1">Frame outline only</option>'+options(id??data.piece??-1)
+ points=data.points||[];mark('markWall',points,true)
+ updateCrop(data.piece===+f.piece.value?data.crop:null)
+ wallPhoto=null;showPhoto(null);plan.hidden=true;by('issue').textContent='';toggle()
+ if(globalThis.caches)caches.open('dining-walls').then(c=>c.match('/'+wallKey())).then(r=>r?.blob()).then(b=>{if(seq===readId&&b&&!f.room.files.length)showPhoto(b)}).catch(()=>{})
+ if(data.units&&formM.checkValidity())renderPlan(false)
+}
+f.wallId.onchange=()=>loadWall(f.wallId.selectedIndex)
+f.units.onchange=()=>{
+ const next=f.units.value
+ if(next!==unit)for(const el of numeric)if(el.value!=='')el.value=+(+el.value*(next==='cm'?2.54:1/2.54)).toFixed(3)
+ unit=next
+}
+f.room.onchange=()=>{
+ const file=f.room.files[0]
+ if(file){points=[];changing();wallPhoto=file;showPhoto(file)}
+}
+formM.oninput=()=>{plan.hidden=true;by('issue').textContent='';toggle()}
+formM.onsubmit=e=>{e.preventDefault();renderPlan(true)}
+function renderPlan(save){
+ const d=Object.fromEntries(new FormData(formM));delete d.room
+ d.table=f.table.checked;d.piece=+d.piece
+ const k=unit==='in'?1:2.54,W=+d.w,H=+d.h,T=d.table?+d.th:0,B=d.table?+d.tw:0
+ const C=d.center?+d.center:W/2,X=d.table&&d.align==='table'?C:W/2
+ const L=Math.max(+d.low,d.table?T+6*k:0),U=H- +d.topGap
+ const error=t=>{by('issue').textContent=t;plan.hidden=true}
+ if(U<=L||T>=H||X<=0||X>=W||C>W)return error('Check the table center, wall height and clearances. Leave room for the frame above the tabletop.')
+ if(roomUrl&&points.length!==4){by('markWall').scrollIntoView({block:'center'});return error('Mark all four wall corners on the photo.')}
+ if(crop.length===1)return error('Finish the artwork crop or select Use full image.')
+ d.points=points;d.crop=crop
+ const title=names[d.piece]||''
+ const pick=d.shape==='auto'&&d.piece>=0?choice(d.piece,d):null
+ const ratio=d.shape==='auto'?1.5:+d.shape
+ const maxW=2*Math.min(X,W-X)
+ const free=U-L
+ const w=pick?pick.w:d.shape==='custom'?+d.fw:Math.min(.68*(B||W),maxW*.86,free*.8*ratio)
+ const h=pick?pick.h:d.shape==='custom'?+d.fh:w/ratio
+ const fmt=n=>Number(n.toFixed(1))+' '+unit
+ if(w>maxW+.0001||h>free+.0001)return error('This frame will not fit at that center. Maximum clear space is '+fmt(maxW)+' wide by '+fmt(free)+' high. Try wall center or a smaller frame.')
+ const bottom=Math.min(U-h,Math.max(L,58*k-h/2)),left=X-w/2
+ const side=Math.max(W/2,Math.abs(C-W/2)+B/2),s=Math.min(510/(side*2),350/H),cx=320-W*s/2,fy=400
+ const line=(x,y,a,b)=>`<path d="M${x} ${y}L${a} ${b}" stroke="#746657" stroke-dasharray="5 4"/>`
+ const box=(x,y,a,b,color)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${color}" stroke="#534b3e" stroke-width="1.6"/>`
+ const label=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia" font-size="17" fill="#34362e">${t}</text>`
+ const sx=x=>cx+x*s,sy=y=>fy-y*s
+ const frame=box(sx(left),sy(bottom+h),w*s,h*s,'#d9b79d')
+ const img=d.piece>=0?picture(d.piece):null
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-label="Front elevation of wall, frame and table">
+ ${box(cx,sy(H),W*s,H*s,'#fffdf7')}${label(320,sy(H)-14,fmt(W)+' wide')}
+ <g transform="translate(${cx-14},${sy(H/2)}) rotate(-90)">${label(0,0,fmt(H)+' high')}</g>
+ ${line(sx(X),sy(H),sx(X),fy)}${line(cx,sy(bottom),sx(left),sy(bottom))}
+ ${frame}${img?frameArt(d.piece,w,h,`x="${sx(left)}" y="${sy(bottom+h)}" width="${w*s}" height="${h*s}"`):''}
+ ${B?box(sx(C-B/2),sy(T),B*s,Math.min(T*s,2*k*s),'#bb946a')+[.1,.86].map(p=>box(sx(C-B/2+B*p),sy(T),B*s*.04,T*s,'#bb946a')).join(''):''}
+ ${label(320,430,'Frame  '+fmt(w)+' × '+fmt(h))}${label(320,455,'Center  '+fmt(bottom+h/2)+' above floor')}</svg>`
+ plan.innerHTML=`<button class=primary type=button id=updateSizes>Update Size Recommendations</button><p>Apply this wall’s measurements to the gallery. Each piece shows a listed size when available or an estimated target.</p><div class=bar><button type=button onclick="cycleArt(-1)">Previous piece</button><button type=button onclick="cycleArt(1)">Next piece</button></div><h3>${d.piece>=0?names[d.piece]:'Frame outline'}</h3>${pick?'<div class=sizeTip>'+recommendation(d.piece,d)+'</div>':''}<div id=wallView></div><h3>${escapeText(f.wallId.selectedOptions[0].text)} · Front elevation</h3>
+ <p>${d.piece>=0?names[d.piece]:'Frame outline'} · ${d.shape==='custom'?'Selected size':'Suggested outer size'}</p>
+ ${svg}<div class=note><b>${fmt(w)} wide × ${fmt(h)} high</b><br>Place the center ${fmt(X)} from the left and ${fmt(bottom+h/2)} above the floor. The bottom edge sits ${fmt(bottom)} above the floor${B?', '+fmt(bottom-T)+' above the tabletop':''}.<br>Leave ${fmt(left)} on the left and ${fmt(W-left-w)} on the right.</div>
+ ${B?`<p>Table · ${fmt(B)} wide × ${fmt(+d.depth)} deep × ${fmt(T)} high. The front edge reaches ${fmt(+d.gap + +d.depth)} from the wall.</p>`:''}
+ <p>${d.shape==='custom'?'The framed size fits the clear area.':'The starting width is about two-thirds of the '+(B?'table':'wall')+', reduced where space is tight.'} The target center is ${fmt(58*k)} high, adjusted for clearance. The outline shows the suggested proportions. Verify the available sizes with the shop. Product photos may include borders or furniture.</p>
+ <p>Mark the outer edges with painter’s tape before choosing a size. These are frame positions, not hook locations.</p>
+ <button type=button id=revise>Adjust measurements</button> <button type=button id=printPlan>Print elevation</button>`
+ plan.hidden=false
+ geometry={width:w,height:h,u:left/W,v:1-(bottom+h)/H,w:w/W,h:h/H,id:d.piece}
+ mockup()
+ by('updateSizes').onclick=()=>{
+ const wall=f.wallId.selectedIndex
+ try{localStorage.setItem(wallKey(),JSON.stringify(d));metric('measurements_saved')}catch{alert('Unable to save measurements.');return}
+ setActive(wall)
+ measure.close()
+ if(mode!==0)tabs[0].click()
+ viewBar.scrollIntoView({block:'start'})
+ }
+ by('revise').onclick=()=>{measure.scrollTop=0;f.w.focus()}
+ by('printPlan').onclick=()=>window.print()
+ if(save){
+ try{localStorage.setItem(wallKey(),JSON.stringify(d));metric('measurements_saved');setActive(f.wallId.selectedIndex)}catch{by('issue').textContent='Measurements could not be saved in this browser.'}
+ if(wallPhoto){const key='/'+wallKey(),file=wallPhoto
+ Promise.resolve().then(()=>caches.open('dining-walls')).then(c=>c.put(key,new Response(file))).catch(()=>alert('The photo could not be saved. Try a smaller image.'))}
+ plan.focus({preventScroll:true});plan.scrollIntoView({block:'start'})
+ }
+}
+const readings=[
+[3,2,'The broken shoreline carries the eye across all three panels. Repeating gaps echo the rhythm of the chairs, but the set needs a long uninterrupted wall.'],
+[2,2,'The curved shadow gives ivory a surprising sense of depth. A light frame may disappear against the white wall after sunset.'],
+[4,0,'Rows of gold marks reward a closer look from the table. The grid adds another repeating pattern beside the chair backs.'],
+[2,2,'The sweeping gold line lifts the composition without much color. From the doorway the pale upper half may almost disappear.'],
+[1,2,'A low, blurred horizon gives the eye a place to rest. The subtle tonal shifts need a generous size to register across the room.'],
+[3,0,'Rising ripples draw the eye upward in a narrow corner. Flat lighting could soften the relief that gives the piece its character.'],
+[2,2,'Two woven fields pick up natural wood tones beautifully. Their even spacing feels formal, and you need room for a deliberate gap.'],
+[2,2,'The alternating cream marks echo the tabletop’s long edge. Their regular beat could compete with closely spaced chairs.'],
+[4,2,'The white crest ties the panels together. The central split interrupts the strongest movement, so keep the gap modest.'],
+[5,1,'The curling crest is an immediate focal point and the wood frame relates to the table. Its strong shadows may compete with pendant reflections.'],
+[3,2,'Layers of dusty rose suggest receding hills. The darker lower band anchors the wall but adds visual weight near the tabletop.'],
+[4,0,'Gold flecks lift a hazy pink ground and catch warm light. Check for glare from a seated position.'],
+[3,0,'The thin dark seam gives the large blush field structure. Its near-horizontal line can feel crowded just above furniture.'],
+[2,2,'The broad blush sweep follows the table and leaves air around the pendants. It needs enough width for that gesture to read.'],
+[5,0,'The dark mauve pool gives the corner depth. It will draw attention away from quieter neighboring pieces.'],
+[3,0,'A diagonal vein brings movement to a tall narrow wall. Its stone-like pattern can compete with highly figured wood.'],
+[4,0,'The dark frame defines the pink field against white paint. Its outline may look heavier than the artwork from a distance.'],
+[4,0,'Two raised peach forms frame a strip of open space. Their shadows make the piece lively, especially under directional light.'],
+[2,0,'A soft coral glow warms the corner. The tiny drips are easy to miss across the room.'],
+[4,0,'A coral rectangle sets off muted green and cream. The grid feels crisp but repeats the geometry of trim and doorways.'],
+[2,0,'Overlapping sandy shapes soften the corner and echo the chairs. Their close tones give a quieter first impression.'],
+[4,0,'Broad white strokes break up the earth tones and bring energy to a narrow wall. The busy edges need breathing room.'],
+[2,2,'The glowing horizon stretches the room visually. Its precise line may compete with a nearby shelf or trim.'],
+[4,0,'The scalloped ridges catch sidelight and the clay color connects to the chairs. Deep shadows can make the corner feel busier at night.']
+]
+const one=by('one'),two=by('two'),which=by('which'),goal=by('goal')
+let revision=0
+function openCritic(id,other,group=false){
+ groupReview=group
+ one.parentElement.hidden=two.parentElement.hidden=group
+
+ one.innerHTML=options(id)
+ two.innerHTML='<option value="-1">One piece only</option>'+options(other,id)
+ which.selectedIndex=wallMenu.hidden?(corner.includes(id)?1:0):+wallMenu.value
+ critic.showModal();critic.scrollTop=0;review()
+}
+one.onchange=()=>{two.innerHTML='<option value="-1">One piece only</option>'+options(+two.value,+one.value);review()}
+two.onchange=which.onchange=review
+function addGoal(text){
+ const item=new Option(text,'custom:'+text)
+ goal.add(item,goal.options[goal.options.length-1])
+}
+let priorities=[]
+try{priorities=JSON.parse(localStorage.artPriorities||'[]');priorities.forEach(addGoal)}catch{}
+goal.onchange=()=>{
+ by('ownPriority').hidden=goal.value!=='own'
+ if(!by('ownPriority').hidden)by('priorityInput').focus()
+ review()
+}
+by('ownPriority').onsubmit=e=>{
+ e.preventDefault()
+ const value=by('priorityInput').value.trim()
+ if(!value)return
+ if(!priorities.includes(value)){
+ priorities.push(value);addGoal(value)
+ try{localStorage.artPriorities=JSON.stringify(priorities)}catch{}
+ }
+ goal.value='custom:'+value
+ by('priorityInput').value=''
+ goal.onchange()
+}
+function priorityMessage(ids,info){
+ const text=goal.value.slice(7)
+ const terms=text.toLowerCase().match(/[a-z]+/g)||[]
+ const groups=['warm warmth earth earthy clay sand sandy wood peach gold terracotta','calm calming peaceful muted quiet soft gentle subtle','texture textures textured impasto raised ridges relief sculptural','neutral ivory beige cream white','pink blush rose mauve','bold striking dramatic strong contrast','ocean coastal shoreline beach wave sea']
+ const words=[...new Set(terms.filter(w=>w.length>2&&!['with','and','the','for','room','that','art','piece','want','like','more','color','colors','looks','this','wall','dining','something'].includes(w)))]
+ const matches=ids.map((id,n)=>{
+ const description=[names[id],...descriptors(id),info[n][2]].join(' ').toLowerCase().match(/[a-z]+/g)||[]
+ return words.filter(w=>(groups.find(g=>g.split(' ').includes(w))||w).split(' ').some(t=>description.includes(t)))
+ })
+ const max=Math.max(...matches.map(m=>m.length))
+ const head='<b>'+escapeText(text)+'</b><br>'
+ if(!max||terms.some(t=>['not','no','avoid','without','less','never'].includes(t)))return head+'I can’t rank this reliably from the artwork descriptions. Use this priority as a guide when comparing the pieces below.'
+ return head+'Closest description matches<br>'+ids.map((id,n)=>matches[n].length===max?names[id]+' · '+matches[n].join(', '):'').filter(Boolean).join('<br>')+'<br>Based on keywords in the titles, styles, materials and notes.'
+}
+async function reading(i){
+ if(readings[i])return readings[i]
+ const text=names[i].toLowerCase()
+ const shape=/portrait|vertical/.test(text)?0:/landscape|horizontal|panoram/.test(text)?2:1
+ const src=picture(i)
+ try{
+ if(!src)throw Error()
+ const im=new Image();im.crossOrigin='anonymous';im.src=src
+ await Promise.race([im.decode(),new Promise((_,reject)=>setTimeout(reject,4000))])
+ const c=document.createElement('canvas');c.width=c.height=32
+ const ctx=c.getContext('2d');ctx.drawImage(im,0,0,32,32)
+ const data=ctx.getImageData(0,0,32,32).data
+ let warm=0,lum=0,sq=0
+ for(let n=0;n<data.length;n+=4){
+ const l=.3*data[n]+.59*data[n+1]+.11*data[n+2]
+ warm+=data[n]-data[n+2];lum+=l;sq+=l*l
+ }
+ const contrast=Math.sqrt(Math.max(0,sq/1024-(lum/1024)**2))
+ return [contrast>58?5:contrast>40?4:contrast>27?3:2,shape,
+ (lum/1024>190?'The light ground helps the piece blend into the white wall. ':lum/1024<135?'The darker ground gives the wall a strong anchor. ':'Midtones separate the piece from the white wall. ')+(warm>10000?'Warm tones echo the dining chairs. ':warm< -8000?'Cool tones offer a contrast to the wood. ':'Neutral tones leave room for the wood grain. ')+
+ (contrast>40?'Strong light and dark areas should read across the table, but may draw attention from the pendants. ':'Gentle contrast keeps the wall quiet. Check that the forms still read from the doorway. ')+
+ 'This reading includes any room styling in the preview.']
+ }catch{
+ return [null,shape,'I can’t read the colors of this preview. A clear photo will help compare the contrast.']
+ }
+}
+async function review(){
+ const rev=++revision,ids=groupReview?[...chosen]:[+one.value,+two.value].filter(i=>i>=0),wall=which.selectedIndex
+ let saved
+ try{saved=JSON.parse(localStorage.getItem('diningWallV1-'+wall))}catch{}
+ const target=saved?(+saved.w>(+saved.h- +saved.topGap-Math.max(+saved.low,saved.table?+saved.th:0))*.76?2:0):(wall?0:2)
+ const rows=by('reviews'),v=by('verdict')
+ rows.classList.toggle('single',ids.length===1)
+ v.innerHTML='<p>Reviewing the artwork…</p>';rows.innerHTML=''
+ const info=await Promise.all(ids.map(reading))
+ if(rev!==revision)return
+ rows.innerHTML=ids.map((i,n)=>{
+ const [power,shape,note]=info[n]
+ return `<div>${stage(i)}<h3>${names[i]}</h3>${describe(i)}<p>${note}</p><b>${power==null?'Contrast unknown':power>=4?'Bold':power<=2?'Quiet':'Moderate presence'}</b><div class=sizeTip data-size-id="${i}" hidden></div><button onclick="fromCritic(${i})">Sketch on wall</button></div>`
+ }).join('')
+ refreshTips()
+ const quiet=goal.selectedIndex===1,bold=goal.selectedIndex===2
+ const scores=info.map(([p])=>p==null?null:quiet?-p:bold?p:-Math.abs(p-2.5))
+ let message='Moderate contrast gives the table a backdrop while keeping the glass pendants in focus.'
+ if(ids.length===2){
+ const n=scores[1]>scores[0]?1:0
+ if(scores.includes(null))message='I need both previews to compare visual impact. '+message
+ else if(scores[0]===scores[1])message='Both are close on this criterion. '+(info[0][0]&&info[1][0]&&info[0][0]!==info[1][0]?'For less visual weight, choose '+names[ids[info[0][0]<info[1][0]?0:1]]+'. ': 'Compare the trade-offs below. ')+message
+ else message='<b>My pick · '+names[ids[n]]+'</b><br>'+(quiet?'It leaves more attention for the table and pendants.':bold?'It has more visual weight from the doorway.':message)
+ }else if(ids.length>2){
+ const top=Math.max(...scores.filter(x=>x!=null))
+ const winners=ids.filter((_,n)=>scores[n]===top)
+ message=winners.length?'<b>Best match · '+winners.map(i=>names[i]).join(', ')+'</b><br>'+(quiet?'These choices have the quietest visual impact.':bold?'The strongest contrast draws the eye first.':message):'I need clearer previews to compare these pieces.'
+ if(scores.includes(null))message+=' Pieces without readable previews were excluded from the ranking.'
+ }else message='Select another piece in the gallery to compare visual impact.'
+ if(goal.value==='own')message='Enter your own priority above.'
+ if(goal.value.startsWith('custom:'))message=priorityMessage(ids,info)
+ v.innerHTML='<div class=note>'+message+'</div>'
+}
+function fromCritic(i){critic.close();openMeasure(which.selectedIndex,i)}
+by('place').onclick=()=>fromCritic(+one.value)
+let points=[],crop=[],geometry=null
+const defaults=[
+[.04,.29,.96,.73],[.31,.08,.84,.58],[.18,.12,.66,.91],[.17,.13,.83,.58],[.16,.15,.84,.6],[.18,.03,.87,.98],[.16,.1,.83,.56],[.05,.27,.95,.72],[.14,.07,.86,.55],[.31,.1,.73,.43],[.19,.2,.81,.59],[.24,.07,.81,.84],[.22,.1,.77,.9],[.11,.29,.85,.8],[.32,.18,.69,.78],[.31,.04,.69,.62],[.26,.04,.75,.86],[.28,.06,.71,.69],[.26,.12,.71,.73],[.29,.11,.73,.55],[.23,.14,.77,.87],[.23,.03,.8,.96],[.18,.15,.81,.59],[.243,.04,.75,.79]]
+const cropFor=i=>defaults[i]||[0,0,1,1]
+const corners=['top left','top right','bottom right','bottom left']
+function mark(box,pts,isWall){
+ const el=by(box),svg=el.querySelector('svg')
+ const coord=([x,y])=>x*100+','+y*100
+ svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('preserveAspectRatio','none')
+ const poly=isWall?pts:pts.length===2?[[pts[0][0],pts[0][1]],[pts[1][0],pts[0][1]],pts[1],[pts[0][0],pts[1][1]]]:pts
+ svg.innerHTML='<polygon points="'+poly.map(coord).join(' ')+'" fill="#c9d5a433" stroke="#293921" stroke-width=".55"/>'+pts.map(([x,y])=>'<circle cx="'+x*100+'" cy="'+y*100+'" r="1.4" fill="#35442f" stroke="white" stroke-width=".45"/>').join('')
+ by(isWall?'markStatus':'cropStatus').textContent=isWall?(pts.length===4?'Wall marked. Choose the artwork below.':'Tap the '+corners[pts.length]+' corner.'):(pts.length===2?'Crop set.':'Tap the '+(pts.length?'bottom right':'top left')+' of the artwork.')
+}
+function convex(p){
+ return p.every(([x,y],i)=>{const [a,b]=p[(i+1)%4],[c,d]=p[(i+2)%4];return (a-x)*(d-b)-(b-y)*(c-a)>.002})
+}
+function changing(){
+ plan.hidden=true;geometry=null
+ mark('markWall',points,true);mark('cropBox',crop,false)
+}
+for(const id of ['markWall','cropBox'])by(id).onclick=e=>{
+ const r=by(id).getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ if(id==='markWall'){
+ if(points.length===4)return
+ points.push([x,y])
+ if(points.length===4&&!convex(points)){points.pop();by('markStatus').textContent='Check the corner order. Tap bottom left or start over.';return}
+ }else{
+ if(crop.length===2)crop=[]
+ if(crop.length&&(x<=crop[0][0]+.02||y<=crop[0][1]+.02)){by('cropStatus').textContent='Choose a point below and to the right.';return}
+ crop.push([x,y])
+ }
+ changing()
+}
+by('resetWall').onclick=()=>{points=[];changing()}
+by('undoPoint').onclick=()=>{points.pop();changing()}
+function updateCrop(existing){
+ const i=+f.piece.value,img=i>=0?picture(i):null
+ const [l,t,r,b]=bounds(i)
+ crop=existing||[[l,t],[r,b]]
+ by('cropPanel').hidden=!img
+ if(img)by('cropImage').src=img
+ mark('cropBox',crop,false)
+}
+by('fullImage').onclick=()=>{crop=[[0,0],[1,1]];changing()}
+f.piece.onchange=()=>{updateCrop();geometry=null;plan.hidden=true}
+function projection(p){
+ const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=p
+ const a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3
+ const det=a*e-b*d,g=(c*e-b*f)/det,h=(a*f-c*d)/det
+ return (u,v)=>[((x1-x0+g*x1)*u+(x3-x0+h*x3)*v+x0)/(1+g*u+h*v),((y1-y0+g*y1)*u+(y3-y0+h*y3)*v+y0)/(1+g*u+h*v)]
+}
+function fitMock(){
+ const mock=by('mock'),frame=by('printArt')
+ if(!geometry||!mock||!frame||!mock.clientWidth||!mock.clientHeight||points.length!==4)return
+ const wall=projection(points),{u,v,w,h}=geometry
+ const p=[[u,v],[u+w,v],[u+w,v+h],[u,v+h]].map(([a,b])=>{const [x,y]=wall(a,b);return [x*mock.clientWidth,y*mock.clientHeight]})
+ projectFrame(frame,p)
+}
+function projectFrame(frame,p){
+ const [[x,y],[r,t],[s,z],[l,b]]=p
+ const det=(r-s)*(b-z)-(l-s)*(t-z)
+ const g=((x-r+s-l)*(b-z)-(l-s)*(y-t+z-b))/det
+ const j=((r-s)*(y-t+z-b)-(x-r+s-l)*(t-z))/det
+ const W=Math.hypot(r-x,t-y),H=Math.hypot(l-x,b-y)
+ frame.style.width=W+'px';frame.style.height=H+'px'
+ frame.style.transform='matrix3d('+[(r-x+g*r)/W,(t-y+g*t)/W,0,g/W,(l-x+j*l)/H,(b-y+j*b)/H,0,j/H,0,0,1,0,x,y,0,1].join(',')+')'
+}
+const observer=new ResizeObserver(fitMock)
+function mockup(){
+ observer.disconnect()
+ if(!geometry||!by('wallView')||!roomUrl||points.length!==4)return
+ const src=geometry.id>=0?picture(geometry.id):null
+ const [[l,t],[r,b]]=crop.length===2?crop:[[0,0],[1,1]]
+ by('wallView').innerHTML=`<h3>On your wall</h3><div class=mock id=mock><img class=natural src="${roomUrl}" alt="Measured wall"><div id=printArt class=printArt>${src?frameArt(geometry.id,geometry.width,geometry.height,'style="width:100%;height:100%;margin:0"'):''}</div></div>
+ <p>${src?'The image fills the chosen frame. Adjust the crop or enter the exact size if it looks stretched.':'Frame outline only. Choose a piece with a photo to see the artwork.'} Scale depends on the four marked points and your measurements.</p>`
+ observer.observe(by('mock'));fitMock()
+}
+let extras=[]
+try{extras=JSON.parse(localStorage.extraDiningWalls||'[]')}catch{}
+function appendWall(name){for(const menu of [f.wallId,which])menu.add(new Option(name,name))}
+extras.forEach(appendWall)
+by('addWall').onclick=()=>{by('newWall').hidden=false;by('wallName').focus()}
+by('cancelWall').onclick=()=>{by('newWall').hidden=true}
+by('createWall').onclick=()=>{
+ const field=by('wallName'),name=field.value.trim()
+ field.setCustomValidity(!name?'Enter a wall name.':[...f.wallId.options].some(o=>o.text.toLowerCase()===name.toLowerCase())?'Choose a different name.':'')
+ if(!field.reportValidity())return
+ try{localStorage.extraDiningWalls=JSON.stringify([...extras,name])}catch{alert('Could not save this wall. Check browser storage.');return}
+ extras.push(name);appendWall(name);field.value='';by('newWall').hidden=true
+ loadWall(extras.length+1)
+}
+by('wallName').oninput=e=>e.target.setCustomValidity('')
+by('wallName').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();by('createWall').click()}}
+function refreshWallTabs(){
+ by('wallTabs').replaceChildren(...Array.from(f.wallId.options,o=>{
+ const b=document.createElement('button')
+ b.type='button';b.textContent=o.text;b.setAttribute('aria-pressed',o.selected)
+ b.onclick=()=>{if(!o.selected)loadWall(o.index)}
+ return b
+ }))
+}
+const fieldHints={
+ w:'Measure only the uninterrupted width available for art. Stop at trim, a corner or the thermostat.',
+ h:'Measure from the floor to the ceiling. Enter any space to leave at the top separately.',
+ low:'Measure from the floor to the lowest point where the bottom of the frame can sit. For example, enter 42 inches to stay above a 42-inch chair rail. Enter 0 if there is no obstacle. Table clearance is added automatically.',
+ topGap:'Measure down from the ceiling to the highest point the frame can reach. Include crown molding. Enter 0 if there is no restriction.',
+ tw:'Measure the table edge parallel to this wall. Use the diameter for a round table.',
+ depth:'Measure across the table from the wall side toward the room.',
+ th:'Measure from the floor to the top surface of the table.',
+ gap:'Measure the horizontal gap from the wall to the nearest edge of the table.',
+ center:'Measure from the left edge of the clear section to the middle of the table along the wall. Leave blank for a centered table.',
+ align:'Choose whether the frame lines up with the center of the table or the center of the clear wall.',
+ shape:'Use the suggested size for a first look. Choose exact framed size to check a specific product.',
+ fw:'Include the frame in the total width. For a set, include the spaces between panels.',
+ fh:'Measure the full height from the top of the outer frame to the bottom.'
+}
+for(const [key,text] of Object.entries(fieldHints)){
+ const input=f[key],label=input.parentElement,wrap=document.createElement('div')
+ const b=document.createElement('button'),hint=document.createElement('span')
+ label.before(wrap);wrap.append(label);label.style.display='inline'
+ b.type='button';b.className='helpToggle';b.textContent='?'
+ b.setAttribute('aria-label','Help for '+label.firstChild.textContent.trim())
+ hint.id='hint-'+key;hint.className='fieldHelp';hint.textContent=text;hint.hidden=true
+ b.setAttribute('aria-controls',hint.id);b.setAttribute('aria-expanded','false')
+ b.onclick=()=>{hint.hidden=!hint.hidden;b.setAttribute('aria-expanded',!hint.hidden)}
+ input.id='measurement-'+key;label.htmlFor=input.id;wrap.append(b,hint,input)
+}
+
+const catalog={"shoreline-echo-textured-beige-wabi-sabi-junepicks": ["3P (Each16''x22'' | 40x55cm)", "3P (Each 20''x28'' | 50x70cm)", "3P (Each24''x36'' | 60x90cm)", "3P (Each28''x40'' | 70x100cm)", "3P (Each32''x48'' | 80x120cm)"], "textured-wabi-sabi-distressed-gold-relief-painting-ev-0512": ["24\"x 20\"/ 61 x 51 CM", "32''x 24''/ 81 x 61 CM", "36''x 24''/ 91 x 61 CM", "40''x 30''/ 102 x 76 CM", "48''x 32''/ 122 x 81 CM", "48''x 36''/ 122 x 91 CM", "54''x 36''/ 137 x 91 CM", "54''x 40''/ 137 x 102 CM", "60''x 40''/ 153 x 102 CM", "64''x 48''/ 163 x 122 CM", "72''x 48''/ 183 x 122 CM", "72''x 54''/ 183 x 137 CM", "80''x 53''/ 203 x 135 CM", "80''x 60''/ 203 x 153 CM"], "abstract-wall-art_yx0892": ["16x24\"/41x61cm", "20x30\"/51x76cm", "24x36\"/61x91cm", "28x40\"/71x102cm", "30x40\"/76x102cm", "36x48\"/91x122cm", "40x60\"/102x152cm", "48x72\"/122x183cm", "50x75\"/127x191cm", "54x80\"/137x203cm", "60x80\"/152x203cm", "64x96\"/163x244cm"], "horizontal-textured-abstract-relief-blocks-neutral-julypicks": ["16''x32'' | 40x80cm", "20''x40'' | 50x100cm", "24''x48'' | 60x120cm", "28''x56'' | 70x140cm", "32''x64'' | 80x160cm", "36''x72'' | 90x180cm", "40''x80'' | 100x200cm", "44''x88'' | 110x220cm", "48''x96'' | 120x240cm"], "pacifica-earth-i-cable-beach-portrait": ["24x32in / 60x80cm", "30x40in / 75x100cm", "36x48in / 90x120cm", "48x62in / 120x160cm", "54x74in / 140x187cm"], "margaret-river-rocks-portrait": ["24x32in / 60x80cm", "30x40in / 75x100cm", "36x48in / 90x120cm", "48x62in / 120x160cm", "54x74in / 140x187cm"], "bay-of-fires-ii-framed-paper-print-with-gallery-text": ["Small: 12x12in / 30x30cm", "Medium: 20x20in / 50x50cm", "Large: 28x28in / 70x70cm"]};
+const ROOM_BYTES=[280620, 316288, 300949]
+const details=[
+'Coastal wabi-sabi|Textured canvas triptych',
+'Organic abstraction|Canvas painting',
+'Wabi-sabi relief|Textured canvas with gold tones',
+'Minimalist abstraction|Painting in beige and gold',
+'Bohemian landscape|Soft wash effect, material unverified',
+'Organic relief|Textured canvas',
+'Wabi-sabi geometry|Textured pair, material unverified',
+'Geometric minimalism|Canvas relief',
+'Coastal minimalism|Wave diptych, material unverified',
+'Coastal realism|Canvas print',
+'Abstract landscape|Canvas artwork',
+'Gestural abstraction|Original painting with gold tones',
+'Minimalist color field|Framed print',
+'Lyrical abstraction|Canvas artwork',
+'Fluid abstraction|Canvas with watercolor effect',
+'Marble abstraction|Canvas print',
+'Japandi abstraction|Canvas artwork',
+'Sculptural minimalism|Textured canvas',
+'Color field|Canvas artwork',
+'Geometric abstraction|Oil painting',
+'Coastal abstraction|Canvas print',
+'Gestural abstraction|Layered paint effect, material unverified',
+'Abstract landscape|Soft gradient, material unverified',
+'Textural abstraction|Oil painting'
+]
+function descriptors(i,text=names[i]+' '+urls[i]){
+ if(details[i])return details[i].split('|')
+ const t=text.toLowerCase().replace(/[-_]/g,' ')
+ const style=/abstract/.test(t)?'Abstract':/ocean|beach|coast|bay of fires|river rocks/.test(t)?'Coastal landscape':/botanic|floral/.test(t)?'Botanical':/landscape|mountain|sunset/.test(t)?'Landscape':/minimal/.test(t)?'Minimalist':'Style unconfirmed'
+ const medium=/paper print/.test(t)?'Paper print':/canvas print/.test(t)?'Canvas print':/canvas/.test(t)?'Canvas artwork':/oil painting/.test(t)?'Oil painting':/acrylic painting/.test(t)?'Acrylic painting':/photograph/.test(t)?'Photographic work':/corinnemelanie.co.*margaret.river.rocks|pacifica earth i/.test(t)?'Canvas print':/print/.test(t)?'Print':'Material unverified'
+ return [style,medium]
+}
+function describe(i,text){
+ const [style,medium]=descriptors(i,text)
+ return `<div class=description><b>Style</b> ${style}<br><b>Medium</b> ${medium}</div>`
+}
+function vertical(i){
+ if(i<0)return false
+ if(i<base)return readings[i][1]===0
+ return /portrait|vertical/i.test(names[i]+urls[i])&&!/square/i.test(names[i])
+}
+function bounds(i){
+ if(i>=base&&/corinnemelanie.co/.test(urls[i])&&vertical(i))return [.21,.12,.79,.88]
+ return cropFor(i)
+}
+function stage(i,src=picture(i),turn=vertical(i),attrs='',rect=bounds(i)){
+ if(!src)return ''
+ const [l,t,r,b]=rect,W=r-l,H=b-t
+ return `<svg class="artStage" ${attrs} role="img" aria-label="Artwork preview" viewBox="0 0 ${turn?H:W} ${turn?W:H}" preserveAspectRatio="xMidYMid meet"><svg width="${turn?H:W}" height="${turn?W:H}" overflow="hidden"><g transform="${turn?'translate('+H+' 0) rotate(90)':''}"><image x="${-l}" y="${-t}" width="1" height="1" preserveAspectRatio="none" href="${escapeText(src)}"/></g></svg></svg>`
+}
+const fetched=new Map(),busy=new Set()
+function readSizes(arr){
+ const out=[]
+ for(const label of arr||[]){
+ const m=String(label).match(/(\d+(?:\.\d+)?)\s*(cm|inches|in|''|["″”])?\s*[x×]\s*(\d+(?:\.\d+)?)\s*(cm|inches|in|''|["″”])?/i)
+ if(!m||!(m[2]||m[4]))continue
+ const factor=/cm/i.test(m[2]||m[4])?2.54:1
+ const a=+m[1]/factor,b=+m[3]/factor
+ if(a<2||b<2||a>400||b>400)continue
+ const set=/3P.*Each/i.test(label)
+ if(!set&&/each|per panel/i.test(label))continue
+ out.push({width:set?3*a+4:Math.max(a,b),height:set?b:Math.min(a,b),set,label})
+ }
+ return out
+}
+function listings(i){
+ const u=new URL(urls[i]),handle=u.pathname.split('/').filter(Boolean).pop()
+ if(fetched.has(i))return fetched.get(i)
+ const backup=/^(www\.)?(corinnemelanie\.co|montcarta\.com|ymipainting\.com|wabiwallart\.com)$/.test(u.hostname)?readSizes(catalog[handle]):[]
+ if(!busy.has(i)){
+ busy.add(i)
+ ;(async()=>{
+ let found=[]
+ for(const get of sources(i)){try{found=readSizes((await get()).sizes);if(found.length)break}catch{}}
+ fetched.set(i,found.length?found:backup)
+ refreshTips()
+ if(measure.open&&!plan.hidden&&+f.piece.value===i&&f.shape.value==='auto'&&found.length)renderPlan(false)
+ })()
+ }
+ return backup
+}
+function choice(i,d){
+ const k=d.units==='cm'?2.54:1,W=+d.w,H=+d.h
+ const center=d.table&&d.align==='table'&&d.center?+d.center:W/2
+ const span=2*Math.min(center,W-center),free=H- +d.topGap-Math.max(+d.low,d.table?+d.th+6*k:0)
+ const square=i===9||/square/i.test(names[i])
+ const target=Math.min(.68*(d.table?+d.tw:W),span*.86,free*.8*(square?1:1.5))
+ const list=listings(i)
+ const best=list.map(s=>({...s,w:s.width*k,h:s.height*k})).filter(s=>s.w<=span&&s.h<=free).sort((a,b)=>Math.abs(a.w-target)-Math.abs(b.w-target))[0]
+ return {w:best?.w||target,h:best?.h||target/(square?1:1.5),best,none:list.length&&!best}
+}
+function recommendation(i,d){
+ const {w,h,best,none}=choice(i,d)
+ const size=+w.toFixed(1)+' × '+ +h.toFixed(1)+' '+d.units
+ return `<b>${best?'Best listed size':'Target size'} · ${size}</b><br>${best?'Shop option · '+escapeText(best.label)+(best.set?' · Includes two 2 in gaps in overall width.':'')+' Check outer frame and stock.':none?'No retrieved size fits this wall.':fetched.has(i)?'Shop sizes unavailable. Check the listing.':'Checking listing sizes…'}`
+}
+function savedWall(n){try{return JSON.parse(localStorage.getItem('diningWallV1-'+n))}catch{return null}}
+const wallMenu=document.createElement('select')
+wallMenu.setAttribute('aria-label','Size recommendations for wall')
+let lastWall=0
+try{lastWall=+(localStorage.advisorWall||0)}catch{}
+function syncMenu(){
+ wallMenu.replaceChildren()
+ for(const o of f.wallId.options)if(savedWall(o.index))wallMenu.add(new Option(o.text,o.index))
+ wallMenu.hidden=!wallMenu.options.length
+ if(savedWall(lastWall))wallMenu.value=String(lastWall)
+}
+function refreshTips(){
+ document.querySelectorAll('[data-size-id]').forEach(el=>{
+ const wall=el.closest('#critic')?which.selectedIndex:+wallMenu.value
+ const d=savedWall(wall)
+ el.hidden=!d
+ if(d)el.innerHTML='<div style="font-weight:600;margin-bottom:4px">'+escapeText(f.wallId.options[wall].text)+'</div>'+recommendation(+el.dataset.sizeId,d)
+ })
+}
+function setActive(n){
+ lastWall=n;try{localStorage.advisorWall=n}catch{}
+ syncMenu();refreshTips()
+}
+wallMenu.onchange=()=>setActive(+wallMenu.value)
+const viewBar=document.createElement('div')
+viewBar.className='viewBar'
+viewBar.innerHTML='<div class="displayModes" role="group" aria-label="Gallery view"><button id="gridMode" title="Grid view" aria-label="Grid view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h11v11H0zM13 0h11v11H13zM0 13h11v11H0zM13 13h11v11H13z"/></svg></button><button id="listMode" title="List view" aria-label="List view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h24v4H0zM0 10h24v4H0zM0 20h24v4H0z"/></svg></button></div>'
+viewBar.prepend(wallMenu)
+main.before(viewBar)
+function setView(list){
+ main.classList.toggle('listMode',list)
+ by('listMode').setAttribute('aria-pressed',list)
+ by('gridMode').setAttribute('aria-pressed',!list)
+ try{localStorage.artLayout=list?'list':'grid'}catch{}
+}
+by('gridMode').onclick=()=>setView(false)
+by('listMode').onclick=()=>setView(true)
+let listPref=false
+try{listPref=localStorage.artLayout==='list'}catch{}
+setView(listPref);syncMenu()
+function frameArt(i,w,h,attr){
+ const rect=crop.length===2?crop.flat():bounds(i)
+ return stage(i,picture(i),vertical(i)!==(h>w),attr,rect).replace('xMidYMid meet','none')
+}
+function cycleArt(n){
+ const arr=(wallPicks.size?[...wallPicks]:allIds()).filter(i=>picture(i))
+ if(!arr.length)return
+ const idx=arr.indexOf(+f.piece.value)
+ f.piece.value=arr[(idx<0?(n>0?0:arr.length-1):(idx+n+arr.length)%arr.length)]
+ f.shape.value='auto';toggle();updateCrop();renderPlan(false)
+ plan.scrollIntoView({block:'start'})
+}
+const scene=by('scene'),tryPiece=by('tryPiece'),scenePhoto=by('scenePhoto')
+const presets=[
+ [[.266,.141],[.531,.147],[.526,.379],[.268,.386]],
+ [[.212,.182],[.36,.195],[.39,.365],[.249,.369]],
+ [[.229,.207],[.42,.234],[.44,.389],[.25,.397]]
+]
+let roomScenes=[],activePts=[],idsRoom=[]
+const controls=['across','down','extent'].map(by)
+function quality(img){
+ const c=document.createElement('canvas');c.width=64;c.height=48
+ const ctx=c.getContext('2d');ctx.drawImage(img,0,0,64,48)
+ const pix=ctx.getImageData(0,0,64,48).data
+ const val=(x,y)=>pix[(y*64+x)*4+1]
+ let best=Infinity,x0=32,y0=15,light=0,sharp=0
+ for(let y=1;y<47;y++)for(let x=1;x<63;x++){light+=val(x,y);sharp+=Math.abs(val(x,y)-val(x-1,y))}
+ for(let y=8;y<=22;y+=2)for(let x=12;x<=52;x+=2){
+ let score=Math.abs(x-32)*.5+Math.abs(y-15)
+ for(let a=x-10;a<=x+10;a++)for(let b=y-6;b<=y+6;b++){
+ const v=val(a,b)
+ score+=(Math.abs(v-val(a-1,b))+Math.abs(v-val(a,b-1))+(v<52||v>247?65:0))*.1
+ }
+ if(score<best){best=score;x0=x;y0=y}
+ }
+ return {x:x0/64,y:y0/48,weak:img.naturalWidth<700||light/2852<60||sharp/2852<1.8||best>430}
+}
+function placeScene(reset=false){
+ const p=roomScenes[+scene.value],i=+tryPiece.value,art=by('sceneArt')
+ if(!p||!scenePhoto.naturalWidth||!scenePhoto.clientWidth)return
+ const q=quality(scenePhoto), W=scenePhoto.clientWidth,H=scenePhoto.clientHeight
+ const ratio=i===9||/square/i.test(names[i])?1:i===7?2:1.5
+ if(reset){
+ activePts=p.points||[]
+ controls[0].value=q.x*100;controls[1].value=q.y*100;controls[2].value=32
+ if(activePts.length){
+ controls[0].value=activePts.reduce((v,a)=>v+a[0],0)*25
+ controls[1].value=activePts.reduce((v,a)=>v+a[1],0)*25
+ controls[2].value=(activePts[1][0]-activePts[0][0])*100
+ }
+ }
+ const [x,y,w]=controls.map(a=>+a.value/100),h=w*W/H/ratio
+ let cornersNow=activePts.length?activePts.map(([a,b])=>[a,y+(b-y)*1.5/ratio]):[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x-w/2,y+h/2]]
+ const raw=picture(i)
+ art.hidden=!raw
+ art.innerHTML=stage(i,raw,vertical(i)).replace('xMidYMid meet','none')
+ projectFrame(art,cornersNow.map(([a,b])=>[a*W,b*H]))
+ by('photoGuide').textContent=(!raw?'No preview for this piece. Upload its photo on the card. ':'')+(p.note|| (q.weak?'A clearer photo would help. Stand square to the wall in daylight, turn off the pendants and include both edges.':'Automatic placement uses the clearest open area. Fine-tune if needed.'))
+}
+function loadScene(){
+ const p=roomScenes[+scene.value]
+ by('sceneView').hidden=!p
+ if(p){scenePhoto.onload=()=>placeScene(true);scenePhoto.src=p.src}
+ else by('photoGuide').textContent='Choose a photo showing the whole wall. Your photos stay in this browser.'
+}
+function refreshScenes(){
+ scene.replaceChildren()
+ roomScenes.forEach((p,i)=>scene.add(new Option(p.label,i)))
+ if(!roomScenes.length)scene.add(new Option('Add a photo',''))
+}
+async function tryWall(){
+ by('tryRoom').showModal()
+ idsRoom=wallPicks.size?[...wallPicks]:[...new Set([...shown,...allIds()])].filter(i=>picture(i))
+ tryPiece.innerHTML=idsRoom.map(i=>`<option value="${i}">${names[i]}</option>`).join('')
+ if(!roomScenes.length){
+ if(typeof includedRooms!=='undefined')includedRooms.forEach((src,i)=>roomScenes.push(presetPhoto(src,i)))
+ try{
+ const cache=await caches.open('dining-walls')
+ for(const opt of f.wallId.options){
+ const r=await cache.match('/diningWallV1-'+opt.index)
+ if(r)roomScenes.push({label:opt.text,src:URL.createObjectURL(await r.blob()),wall:opt.index})
+ }
+ for(const key of await cache.keys()){
+ if(!key.url.includes('/straight-view-'))continue
+ const r=await cache.match(key),blob=await r.blob()
+ const n=+r.headers.get('X-Scene')
+ roomScenes.push(n>=0&&n<3?presetPhoto(URL.createObjectURL(blob),n):{label:'Room photo '+(roomScenes.length+1),src:URL.createObjectURL(blob)})
+ }
+ }catch{}
+ }
+ refreshScenes();loadScene()
+}
+function presetPhoto(src,i){return {src,label:['Thermostat wall','Corner · kitchen view','Corner · hallway view'][i],points:presets[i],note:['Placement avoids the thermostat. The floor is partly hidden. For better scale, include the ceiling and turn off the pendants.','This angle shortens the corner wall. A centered photo with the lights off would improve accuracy.','The table hides the lower wall. For better scale, face the wall directly and include both edges.'][i]}}
+by('photosIn').onchange=async e=>{
+ const files=[...e.target.files]
+ const start=roomScenes.length
+ for(const file of files){
+ const src=URL.createObjectURL(file),im=new Image()
+ im.src=src
+ try{await im.decode()}catch{by('photoGuide').textContent='Please choose a readable JPEG or PNG.';continue}
+ const idx=['room0.jpg','room1.jpg','room2.jpg'].findIndex((name,n)=>file.name===name&&file.size===ROOM_BYTES[n])
+ const p=idx>=0?presetPhoto(src,idx):{src,label:'Room photo '+(roomScenes.length+1)}
+ roomScenes.push(p)
+ try{const cache=await caches.open('dining-walls')
+ await cache.put('/straight-view-'+(idx>=0?idx:crypto.randomUUID()),new Response(file,{headers:{'Content-Type':file.type,'X-Scene':String(idx)}}))}catch{alert('Photo available until reload only.')}
+ }
+ if(roomScenes.length>start){refreshScenes();scene.selectedIndex=start;loadScene()}
+ e.target.value=''
+}
+scene.onchange=loadScene
+tryPiece.onchange=()=>placeScene()
+for(const el of controls)el.oninput=()=>{activePts=[];placeScene()}
+by('autoPlace').onclick=()=>placeScene(true)
+function nextScene(n){if(idsRoom.length){tryPiece.selectedIndex=(tryPiece.selectedIndex+n+idsRoom.length)%idsRoom.length;placeScene()}}
+by('earlier').onclick=()=>nextScene(-1)
+by('later').onclick=()=>nextScene(1)
+by('goMeasure').onclick=async()=>{
+ const p=roomScenes[+scene.value]
+ by('tryRoom').close()
+ openMeasure(p?.wall??(p?.label.startsWith('Corner')?1:0),+tryPiece.value)
+ if(p&&p.wall==null&&!savedWall(f.wallId.selectedIndex)){
+ const n=readId,blob=await (await fetch(p.src)).blob()
+ if(n===readId){wallPhoto=blob;points=[];showPhoto(blob);changing()}
+ }
+}
+new ResizeObserver(()=>placeScene()).observe(scenePhoto)
+toolButton('Try on Wall',tryWall)
+toolButton('Art Advisor',()=>compareChosen())
+tabs[0].parentNode.lastElementChild.id='advisorAction'
+const chosen=new Set(),wallPicks=new Set()
+let groupReview=false
+function syncChosen(){
+ by('pickBar').hidden=!chosen.size&&!wallPicks.size
+ for(const [id,label,set] of [['compareCount','Compare',chosen],['wallCount','See on wall',wallPicks]]){
+ const button=by(id)
+ button.hidden=!set.size
+ button.textContent=label+' ('+set.size+')'
+ }
+}
+function toggleChosen(el,i,set){
+ if(el.checked)set.add(i);else set.delete(i)
+ el.closest('article').classList.toggle('chosen',chosen.has(i)||wallPicks.has(i))
+ syncChosen()
+}
+function compareChosen(){
+ if(chosen.size)openCritic([...chosen][0],[...chosen][1],true)
+ else openCritic(shown[0]??order[0],shown[1])
+}
+
+const box=by('shareBox')
+let selection=[],historyLinks=[]
+try{historyLinks=JSON.parse(localStorage.artPolls||'[]')}catch{}
+function past(){
+ by('past').innerHTML=historyLinks.length?'<h3>Previous votes</h3>'+historyLinks.map(({id,title})=>`<a target="_blank" rel="noopener" href="/?vote=${encodeURIComponent(id)}">${escapeText(title)} · View results</a>`).join(''):''
+}
+function shareArt(i){
+ selection=i===undefined?[...shown]:[i]
+ by('shareTitle').textContent=i===undefined?'Share my list':'Share this piece'
+ by('shareDesc').textContent=selection.length+' selected. Friends can vote Love it, Maybe or Pass on each piece.'
+ by('included').innerHTML=selection.map(n=>'<li>'+names[n]+'</li>').join('')
+ by('shareStatus').textContent=''
+ by('generate').hidden=!selection.length;by('ready').hidden=true
+ past();box.showModal()
+}
+const shareList=document.createElement('button')
+shareList.id='shareList'
+shareList.title='Share my list'
+shareList.setAttribute('aria-label','Share my list')
+shareList.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>My List'
+shareList.onclick=()=>shareArt()
+async function pollAPI(data){
+ const res=await fetch('https://sarah-dining-art-7kx4.freemoon4.chatgpt.site/render/art/poll',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!res.ok)throw Error()
+ return res.json()
+}
+by('generate').onclick=async()=>{
+ by('generate').disabled=true
+ try{
+ const items=selection.map(i=>({title:new DOMParser().parseFromString(names[i],'text/html').body.textContent,link:cleanLink(urls[i]).href,original:i<base?i:null,rotate:vertical(i)}))
+ const {id}=await pollAPI({create:items})
+ metric('link_created');const url=location.origin+'/?vote='+id
+ by('shareURL').value=by('results').href=url
+ by('generate').hidden=true;by('ready').hidden=false
+ by('sendURL').hidden=!navigator.share
+ historyLinks.unshift({id,title:items[0].title+(items.length>1?' + '+(items.length-1):'')+' · '+new Date().toLocaleDateString()})
+ try{localStorage.artPolls=JSON.stringify(historyLinks)}catch{}
+ past()
+ }catch{by('shareStatus').textContent='Could not create the link. Please try again.'}
+ by('generate').disabled=false
+}
+by('copyURL').onclick=async()=>{try{await navigator.clipboard.writeText(by('shareURL').value);metric('link_copied');by('shareStatus').textContent='Copied'}catch{by('shareURL').select();by('shareStatus').textContent='Copy the selected link.'}}
+by('sendURL').onclick=()=>navigator.share({title:'Help me choose artwork',url:by('shareURL').value}).catch(()=>{})
+viewBar.prepend(tabs[2],tabs[0],tabs[1]);viewBar.append(shareList);folders.before(viewBar);document.querySelector(".subtitleRow").append(viewBar.querySelector(".displayModes"))
+const voteID=new URLSearchParams(location.search).get('vote')
+async function ballot(id){
+ document.body.innerHTML='<header><b>Art Sourcery &nbsp; / &nbsp; Art vote</b></header><h1>Which would you hang?</h1><p>Choose a response for any piece, then save your votes. You can change your choices in this browser.</p><div id="ballot"></div><div class="bar" id="pollBar"><button class="add" id="cast" disabled>Save votes</button><span role="status" id="pollMsg">Loading…</span><button onclick="location.reload()">Refresh results</button></div>'
+ let voter=crypto.randomUUID()
+ try{voter=localStorage.artVoter||voter;localStorage.artVoter=voter}catch{}
+ const choices=['','Love it','Maybe','Pass']
+ const msg=by('pollMsg')
+ try{
+ const data=await pollAPI({id,voter})
+ let votes=data.items.map((_,i)=>data.mine[i]||0)
+ function results(d){
+ msg.textContent=d.count+' '+(d.count===1?'voter':'voters')
+ d.tally.forEach((a,i)=>by('tally'+i).textContent=choices.slice(1).map((s,j)=>s+' '+a[j+1]).join(' · '))
+ }
+ by('ballot').innerHTML=data.items.map(({title,link,original,rotate},i)=>`<article><div id="art${i}">${original==null?'Loading preview…':stage(original,original+'.jpg',rotate)}</div><h3>${escapeText(title)}</h3>${describe(original??-1,title+' '+link)}<a target="_blank" rel="noopener noreferrer" href="${escapeText(link)}">View product</a><div class="actions"><span hidden></span>${choices.slice(1).map((s,j)=>`<button data-row="${i}" data-val="${j+1}" aria-pressed="${votes[i]===j+1}">${s}</button>`).join('')}</div><p id="tally${i}"></p></article>`).join('')
+ data.items.forEach(async({original,link,rotate},i)=>{
+ if(original!==null)return
+ const src=await discover(link,100000+i).catch(()=>'')
+ by('art'+i).innerHTML=src?stage(-1,src,rotate):'Preview unavailable. Open the product to see it.'
+ })
+ results(data)
+ by('ballot').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const n=+b.dataset.row
+ votes[n]=votes[n]===+b.dataset.val?0:+b.dataset.val
+ b.parentNode.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',votes[n]===+el.dataset.val))
+ by('cast').disabled=!votes.some(Boolean);msg.textContent='Unsaved changes'
+ }
+ by('cast').onclick=async()=>{
+ by('cast').disabled=true
+ try{results(await pollAPI({id,voter,votes}));msg.textContent='Votes saved · '+msg.textContent}catch{msg.textContent='Could not save. Try again.';by('cast').disabled=false}
+ }
+ }catch{msg.textContent='Could not load this voting link.'}
+}
+if(voteID)ballot(voteID)
+else draw()
+
+</script></html>
