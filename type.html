@@ -34,11 +34,11 @@ const bud='<p>1. Send one private email or text.<br>2. Once connected, share wit
 for(let i=0;i<2;i++){
 let el=document.createElement('section');el.className='panel';el.innerHTML='<div class="controls">'+['Wordmark','Heading'].map((n,k)=>'<label>'+('AB'[i])+' · '+n+'<select>'+options+'</select></label>').join('')+'</div><div class="stage"><div class="page"><div class="logo"><img></div><div class="head"><img></div><div class="body"></div></div></div>';$('grid').append(el);el.querySelectorAll('select').forEach((s,k)=>s.onchange=()=>{pairs[i][k]=+s.value;paint()})}
 function paint(){let n=($('namepick').selectedIndex>1&&!projectCopy?-1:Math.min(1,$('namepick').selectedIndex)),j=$('pagepick').selectedIndex;document.querySelectorAll('.panel').forEach((p,i)=>{
-recallSetting(i,0);recallSetting(i,1);p.querySelectorAll('select').forEach((s,k)=>{if(k<2)s.value=pairs[i][k]});p.querySelectorAll('img').forEach((im,k)=>{let f=pairs[i][k],v=k?j+2:n;im.alt=k?$('pagepick').options[j].text:$('namepick').value;im.src=typeset(f,v,tune[i][2*k+1],tune[i][4+k]);im.classList.toggle('negative',isProof(f)&&/^(https|data:image\/jpeg)/.test(imgs[f][0]));if(!k&&isProof(f))im.alt=names[f]+' · SAMPLE CAFÉ';im.style.height=(k?(f===1?4.9:4.2):(f===1?8:6.6))*tune[i][k*2]/100+'cqw';im.style.maxWidth='100%';const factor=lineScale.get(im.src)||1;im.style.height=parseFloat(im.style.height)*factor+'cqw';im.parentElement.style.height=(k?6:10)*tune[i][2*k]/100*(isProof(f)?1:tune[i][4+k]/120)*factor+'cqw';if(k&&headingText&&!projectCopy)im.alt=headingText});
+recallSetting(i,0);recallSetting(i,1);p.querySelectorAll('select').forEach((s,k)=>{if(k<2)s.value=pairs[i][k]});p.querySelectorAll('img').forEach((im,k)=>{let f=pairs[i][k],v=k?j+2:n;im.alt=k?$('pagepick').options[j].text:$('namepick').value;im.src=typeset(f,v,tune[i][2*k+1],tune[i][4+k]);im.classList.toggle('negative',isProof(f)&&/^(https|data:image\/jpeg)/.test(imgs[f][0]));if(!k&&isProof(f))im.alt=names[f]+' · fixed wordmark';im.style.height=(k?(f===1?4.9:4.2):(f===1?8:6.6))*tune[i][k*2]/100+'cqw';im.style.maxWidth='100%';const factor=lineScale.get(im.src)||1;im.style.height=parseFloat(im.style.height)*factor+'cqw';im.parentElement.style.height=(k?6:10)*tune[i][2*k]/100*(isProof(f)?1:tune[i][4+k]/120)*factor+'cqw';if(k&&headingText&&!projectCopy)im.alt=headingText});
 window.syncMenus?.();
 syncControls(p,i);
 const index=pairs[i][0],star=p.querySelector('.fav'),hide=p.querySelector('.hidePick');
-if(star){star.textContent=stars.has(names[index])?'★ Starred':'☆ Star';star.setAttribute('aria-pressed',stars.has(names[index]));hide.disabled=!isProof(index);p.querySelector('.proofHint').textContent=isProof(index)?'SAMPLE CAFÉ · saved wordmark':''}
+if(star){star.textContent=stars.has(names[index])?'★ Starred':'☆ Star';star.setAttribute('aria-pressed',stars.has(names[index]));hide.disabled=!isProof(index);p.querySelector('.proofHint').textContent=isProof(index)?'Fixed wordmark · sample text only':''}
 let rows=j===1?['Friday Night','Morning coffee','Old Favorites']:['The Conversation','Before Sunrise','A Man on the Inside'];p.querySelector('.body').innerHTML=j?'<div class="sample">'+rows.map((r,k)=>'<div>'+r+'<span>'+(j===1?[12,8,16][k]+' Titles':['1974','1995','2024'][k])+'</span></div>').join('')+'</div>' :bud;if(projectCopy){const sample=p.querySelector('.body');if(cafeMode)cafeView(p);else sample.replaceChildren();for(const line of projectCopy.slice(2)){let t=document.createElement('p');t.textContent=line;sample.append(t)}p.querySelector('.head img').alt=projectCopy[1]||'Heading';if(!isProof(index))p.querySelector('.logo img').alt=projectCopy[0]}});document.querySelectorAll('footer button').forEach((b,i)=>b.setAttribute('aria-pressed',pairs[0].join()==presets[i].slice(1).join()))}
 window.syncMenus?.();
 presets.forEach(([name,a,b])=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{pairs[0]=[a,b];paint()};document.querySelector('footer').append(btn)});$('swap').onclick=()=>{pairs.reverse();paint()};$('namepick').onchange=$('pagepick').onchange=paint;
@@ -203,7 +203,7 @@ function refresh(){
 disabled.clear();names.forEach((n,i)=>{if(archiveNames.has(n))disabled.add(i)});
 if(disabled.has(0)&&disabled.has(1)){disabled.delete(0);archiveNames.delete(names[0])}
  const ids=groups.flatMap(g=>g[1]).filter(i=>!disabled.has(i));
- if(cafeMode)for(let idx=ids.length-1;idx>=0;idx--)if(isProof(ids[idx]))ids.splice(idx,1); const visibleStars=ids.filter(i=>stars.has(names[i]));
+ const visibleStars=ids.filter(i=>stars.has(names[i]));
  if(!visibleStars.length)shortlist=false;
  filterStar.disabled=!visibleStars.length;filterStar.textContent=shortlist?'★':'☆';filterStar.id='starOnly';filterStar.title=shortlist?'Show all fonts':'Favorites only ('+visibleStars.length+')';filterStar.setAttribute('aria-label','Favorites only');filterStar.setAttribute('aria-pressed',shortlist);
  for(const p of pairs)p.forEach((f,k)=>{if(!ids.includes(f))p[k]=ids.find(id=>!isProof(id))});
@@ -220,13 +220,9 @@ if(disabled.has(0)&&disabled.has(1)){disabled.delete(0);archiveNames.delete(name
  document.querySelectorAll('footer button').forEach((b,i)=>b.hidden=presets[i].slice(1).some(f=>!ids.includes(f)));
  list.replaceChildren();
  archiveRows.replaceChildren();archiveTitle.textContent='Archive ('+archiveNames.size+')';
- for(const i of [...extra,...Array.from({length:built},(_,i)=>i)].sort((a,b)=>window.fontRank?window.fontRank(a)-window.fontRank(b):0)){
+ for(const i of [...extra,...Array.from({length:built},(_,i)=>i)].sort((a,b)=>(i=>stars.has(names[i])?0:isProof(i)?1:i>=built?2:3)(a)-(i=>stars.has(names[i])?0:isProof(i)?1:i>=built?2:3)(b)||a-b)){
  const row=document.createElement('div'),btn=document.createElement('button'),nm=document.createElement('span');
  nm.textContent=names[i];if(window.fontRank){
- const alt=window.webPairs[names[i]];
- if(alt&&!disabled.has(i)&&!archiveNames.has(alt)){
- const pair=document.createElement('a');pair.textContent=alt+' · Free alternative ↗';pair.target='_blank';pair.rel='noopener noreferrer';pair.href='https://fonts.google.com/specimen/'+encodeURIComponent(alt).replaceAll('%20','+');pair.style.cssText='display:block;color:#a3d8d0;font:12px system-ui';nm.prepend(pair)
- }
  const tag=window.licenseLink(names[i],i)||document.createElement('small');
  if(!tag.textContent)tag.textContent=window.fontCost(names[i],i)+' · Verify license';
  tag.style.cssText='display:block;color:#a3d8d0;font:12px system-ui';
@@ -912,21 +908,15 @@ body .controls>.show-home,body.custom .controls>.show-home{grid-column:1/-1;grid
  function draw(){
  const scroll=rows.scrollTop;rows.replaceChildren();link.textContent='Archive ('+archiveNames.size+')';
  const options=[...source.options];
- const free=options.filter(o=>window.fontRank(+o.value)===0);
- const others=options.filter(o=>window.fontRank(+o.value)===1);
- const paid=options.filter(o=>window.fontRank(+o.value)===2);
- const alternatives=paid.filter(o=>!shortlist&&window.webPairs[o.text]&&!archiveNames.has(window.webPairs[o.text])&&!free.some(x=>x.text===window.webPairs[o.text])&&(!search.value||[o.text,window.webPairs[o.text]].some(n=>n.toLowerCase().includes(search.value.toLowerCase()))));
- for(const group of [{label:'Free · Web fonts',children:free},{label:'Your files · Check rights',children:others},{label:'Paid · Fixed samples only',children:paid}]){
- if(group.children===others&&alternatives.length){
- const title=document.createElement('small');title.textContent='Free · Web alternatives to Envato picks';rows.append(title);
- for(const o of alternatives){
- const alt=window.webPairs[o.text],item=document.createElement('div'),btn=document.createElement('button'),a=document.createElement('a');
- item.className='altChoice';btn.textContent=alt+' · Free';btn.title='Try '+alt+' in A or B';
- const label=document.createElement('small');label.textContent='Alternative to '+o.text;btn.append(label);
- btn.onclick=()=>{search.value=alt;searchAll();rows.scrollTop=0;position()};
- a.textContent='OFL license ↗';a.href='https://openfontlicense.org/ofl-faq/';a.target='_blank';a.rel='noopener noreferrer';item.append(btn,a);rows.append(item)
- }}
-
+ const favorites=options.filter(o=>stars.has(names[+o.value]));
+ const rest=options.filter(o=>!favorites.includes(o));
+ const alternatives=options.filter(o=>!shortlist&&window.webPairs[o.text]&&!archiveNames.has(window.webPairs[o.text])&&!options.some(x=>x.text===window.webPairs[o.text])&&(!search.value||[o.text,window.webPairs[o.text]].some(n=>n.toLowerCase().includes(search.value.toLowerCase()))));
+ for(const group of [
+ {label:'★ Favorites',children:favorites},
+ {label:'My picks · Fixed wordmarks',children:rest.filter(o=>isProof(+o.value))},
+ {label:'Your files · Check rights',children:rest.filter(o=>!isProof(+o.value)&&window.fontRank(+o.value)!==0)},
+ {label:'Free · Web fonts',children:rest.filter(o=>!isProof(+o.value)&&window.fontRank(+o.value)===0)}
+ ]){
  let heading=false;
  for(const opt of group.children){
  const id=+opt.value,n=names[id];if(shortlist&&!stars.has(n))continue;if(!n.toLowerCase().includes(search.value.toLowerCase()))continue;
@@ -936,10 +926,6 @@ body .controls>.show-home,body.custom .controls>.show-home{grid-column:1/-1;grid
  action(n,n,()=>{source.value=id;source.dispatchEvent(new Event('change',{bubbles:true}));sync();menu.hidePopover();anchor.focus()});
  const price=window.licenseLink(n,id)||document.createElement('small');price.className='fontPrice';if(!price.textContent)price.textContent=window.fontCost(n,id)+' · Verify license';
  const cell=document.createElement('section');cell.className='fontCell';row.append(cell);cell.append(row.firstChild,price);
- if(window.webPairs[n]&&!shortlist&&!archiveNames.has(window.webPairs[n])){
- const alt=document.createElement('button');alt.textContent=window.webPairs[n]+' · Free alternative ↗';alt.className='paired';
- alt.onclick=()=>{search.value=window.webPairs[n];searchAll();rows.scrollTop=0;position()};cell.prepend(alt)
- }
  const sim=action('≈','View similar fonts for '+n,()=>{
  const index=triggers.findIndex(([sel])=>sel===source),y=rows.scrollTop;
  const box=document.createElement('aside'),back=document.createElement('button'),title=document.createElement('strong');
@@ -955,6 +941,19 @@ body .controls>.show-home,body.custom .controls>.show-home{grid-column:1/-1;grid
  if(del.disabled)del.title='Keep one live font available';
  rows.append(row)
  }}
+ if(alternatives.length){
+ const group=document.createElement('details'),title=document.createElement('summary');
+ title.textContent='Web alternatives ('+alternatives.length+')';
+ title.style.cssText='cursor:pointer;padding:14px 8px;color:#a4dfd4;font:600 14px system-ui';
+ group.append(title);rows.append(group);group.ontoggle=()=>position();
+ for(const o of alternatives){
+ const alt=window.webPairs[o.text],item=document.createElement('div'),btn=document.createElement('button'),a=document.createElement('a');
+ item.className='altChoice';btn.textContent=alt+' · Free';btn.title='Try '+alt+' in A or B';
+ const label=document.createElement('small');label.textContent='Alternative to '+o.text;btn.append(label);
+ btn.onclick=()=>{search.value=alt;searchAll();rows.scrollTop=0;position()};
+ a.textContent='OFL license ↗';a.href='https://openfontlicense.org/ofl-faq/';a.target='_blank';a.rel='noopener noreferrer';item.append(btn,a);group.append(item)
+ }
+ }
  if(!rows.children.length)rows.textContent='No matches';rows.scrollTop=scroll;sync()
  }
  link.onclick=()=>{menu.hidePopover();dialog.showModal();archiveBox.open=true;archiveBox.scrollIntoView({block:'nearest'})};
@@ -977,7 +976,7 @@ body .controls>.show-home,body.custom .controls>.show-home{grid-column:1/-1;grid
  function searchAll(){
  clearTimeout(debounce);const q=search.value.trim();
  draw();rows.scrollTop=0;if(!q||shortlist)return;if(!rows.children.length)rows.replaceChildren();
- const box=document.createElement('aside');box.className='simBox';rows.prepend(box);
+ const box=document.createElement('aside');box.className='simBox';rows.insertBefore(box,rows.querySelector("details"));
  const role=triggers.findIndex(([sel])=>sel===source)%2;
  window.deepSearch(box,q,role).then(position);position()
  }
@@ -2036,4 +2035,118 @@ body #notes .brief .row :is(select,button),body #notes .deepForm :is(input,butto
 body #notes .deepOutput button.viewMore{display:block;position:static;clear:both;margin:14px 0 4px}
 body #notes .deepOutput button.viewMore[hidden]{display:none}
 </style>
-<style>.pickActions{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pickActions button{padding:5px 10px;font-size:13px}.pickActions small{font-size:11px;color:var(--a)}.pickActions button:disabled{opacity:.42}.stage img.negative{filter:invert(1) sepia(.12);mix-blend-mode:screen}.controls label{min-width:0}.stage .logo img{width:auto}header button{white-space:nowrap}</style></body></html>
+<style>.pickActions{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pickActions button{padding:5px 10px;font-size:13px}.pickActions small{font-size:11px;color:var(--a)}.pickActions button:disabled{opacity:.42}.stage img.negative{filter:invert(1) sepia(.12);mix-blend-mode:screen}.controls label{min-width:0}.stage .logo img{width:auto}header button{white-space:nowrap}</style><style>
+#mrView{background:#131617;color:#f7f2e9;padding:clamp(15px,3vw,48px);font:16px/1.45 system-ui;text-align:left}
+#mrView[hidden],#mrView [hidden]{display:none!important}
+#mrView *{box-sizing:border-box}
+#mrView button,#mrView select,#mrView summary{cursor:pointer;font:inherit;color:inherit;background:#202526;border:1px solid #46504f;border-radius:9px;padding:10px 14px;white-space:normal}
+#mrView button:hover,#mrView button[aria-pressed=true],#mrOpen[aria-expanded=true]{color:#101918;background:#abe1d6}
+#mrView .mrBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#mrView h2{font:600 22px system-ui;margin:0 auto 0 0}
+#mrView p{color:#c5ceca;font:14px/1.5 system-ui;margin:10px 0}
+#mrRanks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:8px;margin:18px 0}
+#mrRanks button{text-align:left;font-weight:600}
+#mrRanks small{display:block;color:inherit;font:14px system-ui;margin-top:5px}
+#mrScreen{border:1px solid #454340;background:radial-gradient(ellipse at 96% 100%,#48242a,transparent 50%),linear-gradient(123deg,#142b2d,#121212 48%);border-radius:16px;padding:clamp(20px,4vw,62px);margin:14px 0}
+#mrScreen img{height:clamp(34px,6vw,85px);max-width:100%;object-fit:contain;object-position:left;display:block;margin-bottom:28px}
+#mrScreen img.mrInvert{filter:invert(1) sepia(.12);mix-blend-mode:screen}
+#mrScreen h3{font-size:clamp(24px,3vw,42px);margin:22px 0 12px;color:inherit;line-height:1.2;letter-spacing:normal}
+#mrTitles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;max-height:450px;overflow:auto}
+#mrTitles div{padding:16px;border-top:1px solid #ffffff40;overflow-wrap:anywhere}
+#mrView select{max-width:100%}
+#mrView details{margin:14px 0}
+#mrView summary{font-size:14px}
+#mrView a{color:#abe1d6}
+@media(max-width:560px){#mrRanks{grid-template-columns:1fr 1fr}#mrRanks button{font-size:14px;padding:9px}}
+</style>
+<section hidden id="mrView" aria-label="My Reserves typography">
+<div class="mrBar"><h2>My Reserves</h2><button id="mrChoose">Open title list</button><button id="mrClear" hidden>Clear titles</button><button id="mrClose">Back to mixer</button></div>
+<input hidden id="mrFile" type="file" accept=".csv,.txt,.json">
+<p id="mrSource" role="status">No library loaded. Open a CSV with a Title column, a JSON list or a text file with one title per line. Titles stay in this tab.</p>
+<div id="mrRanks" aria-label="Ranked pairs"></div>
+<div class="mrBar"><select id="mrWord" aria-label="My Reserves wordmark"></select><select id="mrFont" aria-label="My Reserves heading"></select><span id="mrStatus" role="status"></span></div>
+<div id="mrScreen"><img id="mrLogo" alt="My Reserves"><h3 id="mrHead" hidden>Watchlist</h3><div id="mrTitles" translate="no"></div></div>
+<p>Fixed wordmark samples · Open-source headings · Preview only. No changes to My Reserves.</p>
+<details id="mrAlt"><summary>Web alternatives</summary><p></p></details>
+</section>
+<script>
+(()=>{
+const view=$('mrView'),logo=$('mrLogo'),head=$('mrHead'),word=$('mrWord'),font=$('mrFont'),status=$('mrStatus'),titles=$('mrTitles');
+const ranks=[['TAN New York','Inter'],['Cinema Authentic','DM Sans'],['Regalia','Manrope'],['Creditline','Work Sans'],['Pierre Robe','Inter']];
+const opener=document.createElement('button');opener.id='mrOpen';opener.textContent='My Reserves';opener.setAttribute('aria-controls','mrView');opener.setAttribute('aria-expanded','false');
+document.querySelector('header [aria-label="Project"]').prepend(opener);
+$('grid').before(view);
+const cacheFonts=new Map();
+function load(n){
+ if(!cacheFonts.has(n)){
+ const slug=n.toLowerCase().replaceAll(' ','-');
+ const face=new FontFace('MR '+n,'url(https://cdn.jsdelivr.net/npm/@fontsource/'+slug+'@5/files/'+slug+'-latin-600-normal.woff2)',{weight:'600'});
+ cacheFonts.set(n,face.load().then(f=>{document.fonts.add(f);return f}).catch(e=>{cacheFonts.delete(n);throw e}))
+ }
+ return cacheFonts.get(n)
+}
+for(const n of new Set(ranks.map(r=>r[1])))font.add(new Option(n,n));
+function menu(){
+ const prev=word.value;word.replaceChildren();
+ for(const [label,items] of [['★ Favorites',myPicks.filter(n=>stars.has(n))],['Curated picks',myPicks.filter(n=>!stars.has(n))]]){
+ const g=document.createElement('optgroup');g.label=label;
+ for(const n of items)g.append(new Option(n,n));if(items.length)word.append(g)
+ }
+ word.value=prev||ranks[0][0]
+}
+let seq=0;
+async function render(){
+ const id=++seq,n=word.value,h=font.value,src=proofs[myPicks.indexOf(n)];
+ Array.from($('mrRanks').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(ranks[i][0]===n&&ranks[i][1]===h)));
+ head.hidden=true;logo.hidden=true;status.textContent='Loading…';
+ logo.className=/^(https|data:image\/jpeg)/.test(src)?'mrInvert':'';
+ logo.alt=n+' · MY RESERVES';logo.referrerPolicy='no-referrer';logo.src=src;
+ const alt=window.webPairs[n];$('mrAlt').hidden=!alt;$('mrAlt').open=false;
+ $('mrAlt').querySelector('p').textContent=alt?'Suggested alternative to '+n+' · '+alt:'';
+ const [im,ff]=await Promise.allSettled([logo.decode(),load(h)]);
+ if(id!==seq)return;
+ logo.hidden=im.status!=='fulfilled';head.hidden=ff.status!=='fulfilled';
+ head.style.fontFamily='"MR '+h+'"';head.style.fontWeight='600';
+ status.textContent=[logo.hidden?n+' preview unavailable':'',head.hidden?h+' unavailable':''].filter(Boolean).join(' · ')||n+' + '+h
+}
+ranks.forEach(([n,h],i)=>{
+ const b=document.createElement('button'),line=document.createElement('small');b.textContent=(i+1)+'  '+n;line.textContent=h;b.append(line);b.onclick=()=>{word.value=n;font.value=h;render()};$('mrRanks').append(b)
+});
+word.onchange=font.onchange=render;
+function toggle(on){
+ view.hidden=!on;opener.setAttribute('aria-expanded',String(on));
+ if(on){menu();render();view.scrollIntoView({block:'start'})}
+ else opener.focus()
+}
+opener.onclick=()=>toggle(view.hidden);$('mrClose').onclick=()=>toggle(false);
+$('mrChoose').onclick=()=>$('mrFile').click();
+const empty=$('mrSource').textContent;
+$('mrClear').onclick=()=>{titles.replaceChildren();$('mrSource').textContent=empty;$('mrClear').hidden=true};
+function readTitles(s){
+ s=s.replace(/^\uFEFF/,'').trim();
+ if(/^[\[{]/.test(s)){
+ const d=JSON.parse(s),a=Array.isArray(d)?d:d.titles||d.items||d.watchlist||d.movies||d.library;
+ if(!Array.isArray(a))throw Error();
+ return a.map(o=>typeof o==='string'?o:o?.title||o?.Title||o?.name||o?.Name)
+ }
+ const lines=s.split(/\r?\n/),csv=l=>Array.from(l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g),m=>(m[1]??m[2]).replaceAll('""','"').trim());
+ const col=csv(lines[0]).findIndex(x=>/^(title|name|movie title)$/i.test(x));
+ if(col>=0)return lines.slice(1).map(l=>csv(l)[col]);
+ if(/\.csv$/i.test($('mrFile').files[0].name))throw Error();
+ return lines
+}
+$('mrFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+ if(f.size>5000000)throw Error();
+ const list=readTitles(await f.text()).filter(n=>typeof n==='string'&&n.trim()).slice(0,1000);
+ if(!list.length)throw Error();
+ titles.replaceChildren(...list.map(n=>{const el=document.createElement('div');el.textContent=n.trim().slice(0,250);return el}));
+ $('mrSource').textContent=list.length+' titles shown from this device · Up to 1,000 titles · No sync';$('mrClear').hidden=false
+ }catch{$('mrSource').textContent='Could not read this list. Choose a title list under 5 MB in CSV, JSON or plain text.'}
+ finally{e.target.value=''}
+};
+if(location.hash==='#my-reserves')toggle(true)
+})();
+</script>
+</body></html>
